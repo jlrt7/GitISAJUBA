@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solicitud de Admisión | Instituto San Juan Bautista</title>
+
+    <link rel="shortcut icon"
+          href="/assets/LOGO-ISJB.png"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="/css/mainstyle2.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div id="header-container"></div>
+
+    <!-- =====================================================
+         MENÚ
+         ===================================================== -->
+
+    <div id="menu-container"></div>
+
+
+    <!-- =====================================================
+         CONTENIDO
+         ===================================================== -->
+
+    <main class="admission-form-page">
+
+        <!-- ENCABEZADO -->
+
+        <section class="admission-form-header">
+
+            <span class="admission-form-tag">
+                PROCESO DE ADMISIÓN
+            </span>
+
+            <h1>
+                Solicitud de Admisión
+            </h1>
+
+            <p>
+                Complete la información solicitada para iniciar
+                el proceso de admisión.
+            </p>
+
+        </section>
+
+
+        <form id="admissionForm"
+              class="admission-form"
+              enctype="multipart/form-data">
+
+
+            <!-- =================================================
+                 1. INFORMACIÓN DEL SOLICITANTE
+                 ================================================= -->
+
+            <section class="form-section">
+
+                <div class="form-section-title">
+
+                    <span class="form-number">
+                        1
+                    </span>
+
+                    <div>
+                        <h2>
+                            Información del solicitante
+                        </h2>
+
+                        <p>
+                            Datos de la persona responsable
+                            de realizar la solicitud.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Nombre -->
+
+                    <div class="form-group form-full">
+
+                        <label for="solicitanteNombre">
+                            Nombre completo
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="solicitanteNombre"
+                            name="solicitante_nombre"
+                            placeholder="Nombre y apellidos"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Nacionalidad -->
+
+                    <div class="form-group">
+
+                        <label for="solicitanteNacionalidad">
+                            Nacionalidad
+                            <span>*</span>
+                        </label>
+
+                        <select
+                            id="solicitanteNacionalidad"
+                            name="solicitante_nacionalidad"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccione una nacionalidad
+                            </option>
+
+                            <option value="Dominicana">
+                                Dominicana
+                            </option>
+
+                            <option value="Haitiana">
+                                Haitiana
+                            </option>
+
+                            <option value="Venezolana">
+                                Venezolana
+                            </option>
+
+                            <option value="Colombiana">
+                                Colombiana
+                            </option>
+
+                            <option value="Estadounidense">
+                                Estadounidense
+                            </option>
+
+                            <option value="Española">
+                                Española
+                            </option>
+
+                            <option value="Otra">
+                                Otra
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Documento -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Documento de identidad
+                            <span>*</span>
+                        </label>
+
+                        <div class="document-options">
+
+                            <label class="radio-option">
+
+                                <input
+                                    type="radio"
+                                    name="tipo_documento"
+                                    value="cedula"
+                                    required
+                                >
+
+                                <span>
+                                    Cédula
+                                </span>
+
+                            </label>
+
+
+                            <label class="radio-option">
+
+                                <input
+                                    type="radio"
+                                    name="tipo_documento"
+                                    value="pasaporte"
+                                >
+
+                                <span>
+                                    Pasaporte
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Número documento -->
+
+                    <div class="form-group">
+
+                        <label for="numeroDocumento">
+                            Número de documento
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="numeroDocumento"
+                            name="numero_documento"
+                            placeholder="Número de cédula o pasaporte"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Parentesco -->
+
+                    <div class="form-group">
+
+                        <label for="parentesco">
+                            Parentesco con el estudiante
+                            <span>*</span>
+                        </label>
+
+                        <select
+                            id="parentesco"
+                            name="parentesco"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccione
+                            </option>
+
+                            <option value="Padre">
+                                Padre
+                            </option>
+
+                            <option value="Madre">
+                                Madre
+                            </option>
+
+                            <option value="Tutor">
+                                Tutor
+                            </option>
+
+                            <option value="Otro familiar">
+                                Otro familiar
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACTOS -->
+
+                <div class="subsection-title">
+                    Información de contacto
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="telefono">
+                            Teléfono
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="Ej.: 809-000-0000"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="whatsapp">
+                            WhatsApp
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="whatsapp"
+                            name="whatsapp"
+                            placeholder="Ej.: 809-000-0000"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group form-full">
+
+                        <label for="email">
+                            Correo electrónico
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="correo@ejemplo.com"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+<!-- =================================================
+     2. INFORMACIÓN DE LOS ESTUDIANTES
+     ================================================= -->
+
+<section class="form-section">
+
+    <div class="form-section-title">
+
+        <span class="form-number">
+            2
+        </span>
+
+        <div>
+
+            <h2>
+                Información de los estudiantes
+            </h2>
+
+            <p>
+                Indique la cantidad de estudiantes que desea
+                presentar al proceso de admisión.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================================
+         MISMA NACIONALIDAD
+         ============================================== -->
+
+    <div class="nationality-question">
+
+        <label>
+            ¿Son todos los estudiantes de una misma nacionalidad?
+            <span>*</span>
+        </label>
+
+        <div class="yes-no-options">
+
+            <label class="radio-card">
+
+                <input
+                    type="radio"
+                    name="misma_nacionalidad"
+                    value="si"
+                    required
+                >
+
+                <span>
+                    Sí
+                </span>
+
+            </label>
+
+
+            <label class="radio-card">
+
+                <input
+                    type="radio"
+                    name="misma_nacionalidad"
+                    value="no"
+                >
+
+                <span>
+                    No
+                </span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================================
+         NACIONALIDAD COMÚN
+         ============================================== -->
+
+    <div
+        id="commonNationalityContainer"
+        class="form-group conditional-field"
+        hidden
+    >
+
+        <label for="commonNationality">
+
+            ¿De qué nacionalidad son?
+
+            <span>*</span>
+
+        </label>
+
+        <select
+            id="commonNationality"
+            name="nacionalidad_comun"
+        >
+
+            <option value="">
+                Seleccione una nacionalidad
+            </option>
+
+            <option value="Dominicana">
+                Dominicana
+            </option>
+
+            <option value="Haitiana">
+                Haitiana
+            </option>
+
+            <option value="Venezolana">
+                Venezolana
+            </option>
+
+            <option value="Colombiana">
+                Colombiana
+            </option>
+
+            <option value="Estadounidense">
+                Estadounidense
+            </option>
+
+            <option value="Española">
+                Española
+            </option>
+
+            <option value="Otra">
+                Otra
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- ==============================================
+         CANTIDAD DE ESTUDIANTES
+         ============================================== -->
+
+    <div class="student-count">
+
+        <div class="form-group">
+
+            <label for="studentCount">
+                Cantidad de estudiantes
+                <span>*</span>
+            </label>
+
+            <input
+                type="number"
+                id="studentCount"
+                name="cantidad_estudiantes"
+                min="1"
+                max="20"
+                placeholder="Ej.: 2"
+                required
+            >
+
+            <small>
+                Puede registrar hasta 20 estudiantes
+                en una misma solicitud.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================================
+         ESTUDIANTES GENERADOS DINÁMICAMENTE
+         ============================================== -->
+
+    <div
+        id="studentsContainer"
+        class="students-container"
+    ></div>
+
+</section>
+
+
+<!-- =================================================
+     3. DOCUMENTOS DEL SOLICITANTE
+     ================================================= -->
+
+<section class="form-section">
+
+    <div class="form-section-title">
+
+        <span class="form-number">
+            3
+        </span>
+
+        <div>
+
+            <h2>
+                Documentos del solicitante
+            </h2>
+
+            <p>
+                Adjunte los documentos correspondientes
+                al padre, madre o tutor responsable.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="documents-grid">
+
+
+        <!-- CÉDULA / PASAPORTE -->
+
+        <div class="document-upload">
+
+            <div class="document-upload-icon">
+                🪪
+            </div>
+
+            <div class="document-upload-info">
+
+                <h3>
+                    Cédula o pasaporte de los padres
+                </h3>
+
+                <p>
+                    Documento de identidad del padre,
+                    madre o tutor.
+                </p>
+
+            </div>
+
+            <label class="upload-button">
+
+                Seleccionar archivo
+
+                <input
+                    type="file"
+                    name="documento_padres"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    required
+                >
+
+            </label>
+
+        </div>
+
+
+        <!-- CARTA DE TRABAJO / ESTADO FINANCIERO -->
+
+        <div class="document-upload">
+
+            <div class="document-upload-icon">
+                💼
+            </div>
+
+            <div class="document-upload-info">
+
+                <h3>
+                    Carta de trabajo o estado financiero
+                </h3>
+
+                <p>
+                    Documento que corresponda al solicitante.
+                </p>
+
+            </div>
+
+            <label class="upload-button">
+
+                Seleccionar archivo
+
+                <input
+                    type="file"
+                    name="documento_financiero"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    required
+                >
+
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <div class="documents-note">
+
+        <strong>
+            Importante:
+        </strong>
+
+        Los documentos deben ser legibles y corresponder
+        al padre, madre o tutor que realiza la solicitud.
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+     4. DOCUMENTOS DE LOS ESTUDIANTES
+     ================================================= -->
+
+<section class="form-section">
+
+    <div class="form-section-title">
+
+        <span class="form-number">
+            4
+        </span>
+
+        <div>
+
+            <h2>
+                Documentos de los estudiantes
+            </h2>
+
+            <p>
+                Adjunte los documentos correspondientes
+                a cada estudiante.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================================
+         DOCUMENTOS GENERADOS POR JAVASCRIPT
+         ============================================== -->
+
+    <div
+        id="studentDocumentsContainer"
+        class="student-documents-container"
+    ></div>
+
+
+    <div class="documents-note">
+
+        <strong>
+            Importante:
+        </strong>
+
+        Cada estudiante debe contar con sus documentos
+        correspondientes. Los archivos deben ser legibles.
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+     5. CONFIRMACIÓN
+     ================================================= -->
+
+<section class="form-confirmation">
+
+    <label class="confirmation-check">
+
+        <input
+            type="checkbox"
+            id="confirmInformation"
+            required
+        >
+
+        <span>
+            Confirmo que la información proporcionada es
+            correcta y corresponde a los estudiantes que
+            deseo presentar al proceso de admisión.
+        </span>
+
+    </label>
+
+
+    <button
+        type="submit"
+        class="admission-submit-button"
+    >
+
+        Enviar solicitud de admisión
+
+    </button>
+
+</section>
+
+
+
+
+        </form>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <div id="footer-container"></div>
+
+
+    <!-- =====================================================
+         LAYOUT
+         ===================================================== -->
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/layout.js"></script>
+
+    <!-- =====================================================
+         JAVASCRIPT DE ADMISIÓN
+         ===================================================== -->
+
+    <script src="/js/solicitud-admision.js"></script>
+
+</body>
+
+</html>

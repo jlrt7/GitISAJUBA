@@ -1,0 +1,9 @@
+{
+  "name": "proyecto-web-isajuba",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix api run start",
+    "dev": "npm --prefix api run dev",
+    "create-admin": "npm --prefix api run create-admin"
+  }
+}
