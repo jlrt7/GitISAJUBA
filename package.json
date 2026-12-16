@@ -1,0 +1,14 @@
+{
+  "name": "proyecto-web-isajuba",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "npm --prefix api run start",
+    "postinstall": "npm --prefix api install",
+    "dev": "npm --prefix api run dev",
+    "create-admin": "npm --prefix api run create-admin",
+    "test": "npm --prefix api test"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Solicitudes de admisión | ISJB</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/mainstyle.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/admisiones.css">
+</head>
+<body class="admissions-dashboard-page">
+    <header class="admissions-dashboard-header">
+        <a href="/dashboard">← Volver al dashboard</a>
+        <button id="dashboardLogout" type="button">Cerrar sesión</button>
+    </header>
+    <main class="admissions-dashboard-main">
+        <section class="admissions-dashboard-heading">
+            <span>REGISTRO Y CONTROL ACADÉMICO</span>
+            <h1>Solicitudes de admisión</h1>
+            <p>Revisa los documentos. Si alguno está incorrecto o ilegible, solicita su reemplazo sin cerrar el proceso.</p>
+        </section>
+        <p id="admissionsFeedback" class="admissions-feedback" role="status" aria-live="polite"></p>
+        <div class="admissions-workspace">
+            <aside class="admissions-list-panel">
+                <h2>Solicitudes recibidas</h2>
+                <div id="admissionsList" class="admissions-list"></div>
+            </aside>
+            <section id="admissionDetail" class="admission-detail" aria-live="polite">
+                <div class="admissions-empty">
+                    <h2>Selecciona una solicitud</h2>
+                    <p>El detalle, los documentos y las acciones de revisión aparecerán aquí.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admisiones-registro.js"></script>
+</body>
+</html>

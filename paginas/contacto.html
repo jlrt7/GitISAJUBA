@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Página de contacto de nuestra institución educativa">
+
+    <title>Contacto | Instituto San Juan Bautista</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="/css/mainstyle2.css">
+
+</head>
+
+
+<body>
+
+       <!-- HEADER -->
+    <div id="header-container"></div>
+
+
+    <!-- MENU -->
+    <div id="menu-container"></div>
+
+
+
+
+
+
+
+
+    <!-- =====================================================
+         ENCABEZADO CONTACTO
+         ===================================================== -->
+
+    <section class="contact-header">
+
+        <div class="contact-header-content">
+
+            <span class="contact-tag">
+                CONTACTO
+            </span>
+
+            <h1>
+                Estamos para servirte
+            </h1>
+
+            <p>
+                Ponte en contacto con nuestra institución.
+                Estamos disponibles para orientarte y
+                responder tus inquietudes.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CONTENIDO CONTACTO
+         ===================================================== -->
+
+    <main class="contact-container">
+
+
+        <!-- ================================================
+             INFORMACIÓN
+             ================================================ -->
+
+        <section class="contact-info">
+
+            <div class="section-title">
+
+                <span>
+                    INFORMACIÓN
+                </span>
+
+                <h2>
+                    Contáctanos
+                </h2>
+
+                <p>
+                    Puedes comunicarte con nosotros
+                    utilizando cualquiera de los
+                    siguientes medios.
+                </p>
+
+            </div>
+
+
+            <!-- DIRECCIÓN -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    📍
+                </div>
+
+                <div>
+
+                    <h3>
+                        Dirección
+                    </h3>
+
+                    <p>
+                        Av. Helios esq. Arrayanes No. 2
+                        <br>
+                        Bella Vista, Distrito Nacional
+                        <br>
+                        Santo Domingo,
+                        República Dominicana
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TELÉFONO -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <div>
+
+                    <h3>
+                        Teléfonos
+                    </h3>
+
+                    <p>
+                        (809) 532-5517
+                        <br>
+                        (809) 000-0001
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CORREO -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    ✉️
+                </div>
+
+                <div>
+
+                    <h3>
+                        Correo electrónico
+                    </h3>
+
+                    <p>
+                        info@isajuba.edu.do
+                        <br>
+                        isjb70@hotmail.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- HORARIO -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    🕐
+                </div>
+
+                <div>
+
+                    <h3>
+                        Horario de atención
+                    </h3>
+
+                    <p>
+                        Lunes a viernes
+                        <br>
+                        8:00 a.m. - 4:00 p.m.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================
+             FORMULARIO
+             ================================================ -->
+
+        <section class="contact-form-container">
+
+            <div class="section-title">
+
+                <span>
+                    ESCRÍBENOS
+                </span>
+
+                <h2>
+                    Envíanos un mensaje
+                </h2>
+
+            </div>
+
+
+            <div
+                id="mensajeExito"
+                class="success-message"
+                role="status"
+                aria-live="polite"
+                style="display: none;">
+
+                Tu mensaje ha sido enviado correctamente.
+
+            </div>
+
+            <div
+                id="mensajeError"
+                class="error-message"
+                role="alert"
+                aria-live="assertive"
+                style="display: none;">
+
+            </div>
+
+
+            <form
+                id="contactForm"
+                class="contact-form">
+
+                <div class="contact-honeypot" aria-hidden="true">
+                    <label for="sitio-web">Deja este campo vacío</label>
+                    <input type="text" id="sitio-web" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Escribe tu nombre"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="correo@ejemplo.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="telefono">
+                        Teléfono
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        placeholder="(809) 000-0000">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="asunto">
+                        Asunto
+                    </label>
+
+                    <select
+                        id="asunto"
+                        name="asunto"
+                        required>
+
+                        <option value="">
+                            Selecciona un asunto
+                        </option>
+
+                        <option value="informacion">
+                            Solicitud de información
+                        </option>
+
+                        <option value="admisiones">
+                            Admisiones
+                        </option>
+
+                        <option value="academica">
+                            Información académica
+                        </option>
+
+                        <option value="administrativa">
+                            Información administrativa
+                        </option>
+
+                        <option value="otro">
+                            Otro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group form-full">
+
+                    <label for="mensaje">
+                        Mensaje
+                    </label>
+
+                    <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="6"
+                        placeholder="Escribe tu mensaje..."
+                        required></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="contact-submit">
+
+                    Enviar mensaje
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         UBICACIÓN
+         ===================================================== -->
+
+    <section class="location-section">
+
+        <div class="location-title">
+
+            <span>
+                UBICACIÓN
+            </span>
+
+            <h2>
+                Encuéntranos
+            </h2>
+
+        </div>
+
+
+        <div class="map-container">
+
+            <iframe
+                src="https://www.google.com/maps?q=Santo%20Domingo%2C%20Republica%20Dominicana&output=embed"
+                width="100%"
+                height="400"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        </div>
+
+    </section>
+
+
+
+ <!-- FOOTER -->
+    <div id="footer-container"></div>
+
+
+    <!-- COMPONENTES -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/layout.js"></script>
+
+
+    
+
+    <script src="/js/contactos.js"></script>
+
+</body>
+
+</html>
+

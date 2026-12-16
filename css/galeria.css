@@ -1,0 +1,245 @@
+.gallery-page {
+    background: #f5f7fa;
+}
+
+.gallery-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(64px, 9vw, 112px) 5%;
+    background: linear-gradient(115deg, #002d62, #07528a);
+    color: #fff;
+}
+
+.gallery-hero::after {
+    position: absolute;
+    top: -130px;
+    right: -80px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    content: "";
+}
+
+.gallery-hero-content,
+.gallery-main {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+}
+
+.gallery-hero-content > span {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border-radius: 4px;
+    background: #fff;
+    color: #ce1126;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.gallery-hero h1 {
+    max-width: 850px;
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.08;
+}
+
+.gallery-hero p {
+    max-width: 690px;
+    margin: 20px 0 0;
+    color: #e5ebf2;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+}
+
+.gallery-main {
+    padding: 42px 0 76px;
+}
+
+.gallery-level-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 52px;
+}
+
+.gallery-level-nav a {
+    padding: 10px 16px;
+    border: 1px solid rgba(0, 45, 98, 0.14);
+    border-radius: 999px;
+    background: #fff;
+    color: #002d62;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-level-nav a:hover,
+.gallery-level-nav a:focus-visible {
+    border-color: #002d62;
+    background: #002d62;
+    color: #fff;
+}
+
+.gallery-sections {
+    display: grid;
+    gap: 44px;
+}
+
+.gallery-section {
+    scroll-margin-top: 24px;
+}
+
+.gallery-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.gallery-section-heading > span {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ce1126;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.gallery-section-heading h2 {
+    margin: 0;
+    color: #002d62;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    line-height: 1.3;
+}
+
+.gallery-section-heading p {
+    margin: 5px 0 0;
+    color: #5b6472;
+    line-height: 1.6;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    margin: 0;
+    border-radius: 12px;
+    background: #e1e5e9;
+    box-shadow: 0 8px 24px rgba(0, 45, 98, 0.1);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.035);
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 24px 18px 14px;
+    background: linear-gradient(transparent, rgba(0, 25, 55, 0.78));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.gallery-note {
+    margin-top: 44px;
+    padding: 18px 20px;
+    border-left: 4px solid #ce1126;
+    background: #fff;
+    color: #5b6472;
+    line-height: 1.65;
+}
+
+@media (max-width: 850px) {
+    .gallery-main {
+        width: 90%;
+    }
+}
+
+@media (max-width: 560px) {
+    .gallery-hero {
+        padding: 62px 6%;
+    }
+
+    .gallery-hero::after {
+        top: -180px;
+        right: -210px;
+    }
+
+    .gallery-main {
+        width: 90%;
+        padding: 30px 0 56px;
+    }
+
+    .gallery-level-nav {
+        justify-content: flex-start;
+        gap: 8px;
+        margin-bottom: 38px;
+    }
+
+    .gallery-level-nav a {
+        padding: 9px 13px;
+        font-size: 0.82rem;
+    }
+
+    .gallery-sections {
+        gap: 36px;
+    }
+
+    .gallery-section-heading {
+        gap: 12px;
+    }
+
+    .gallery-section-heading > span {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .gallery-item,
+    .gallery-item img {
+        min-height: 210px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-level-nav a,
+    .gallery-item img {
+        transition: none;
+    }
+}

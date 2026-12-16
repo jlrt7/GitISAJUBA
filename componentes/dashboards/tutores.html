@@ -1,0 +1,68 @@
+<div class="dashboard-role-view">
+    <a class="dashboard-card" href="#">
+        <span class="dashboard-card-icon">🎓</span>
+        <div><h3>Estudiantes</h3><p>Consultar los estudiantes asociados a la cuenta.</p></div>
+        <span class="dashboard-card-arrow">→</span>
+    </a>
+    <a class="dashboard-card" href="#">
+        <span class="dashboard-card-icon">📝</span>
+        <div><h3>Calificaciones</h3><p>Consultar calificaciones cuando este módulo esté disponible.</p></div>
+        <span class="dashboard-card-arrow">→</span>
+    </a>
+    <a class="dashboard-card" href="#">
+        <span class="dashboard-card-icon">📅</span>
+        <div><h3>Asistencia</h3><p>Consultar asistencia cuando este módulo esté disponible.</p></div>
+        <span class="dashboard-card-arrow">→</span>
+    </a>
+    <a class="dashboard-card" href="#">
+        <span class="dashboard-card-icon">📢</span>
+        <div><h3>Comunicaciones</h3><p>Consultar avisos y comunicaciones institucionales.</p></div>
+        <span class="dashboard-card-arrow">→</span>
+    </a>
+    <a class="dashboard-card" href="#balances-pagos">
+        <span class="dashboard-card-icon">💳</span>
+        <div><h3>Balances y pagos</h3><p>Consultar balances pendientes e historial de pagos.</p></div>
+        <span class="dashboard-card-arrow">→</span>
+    </a>
+</div>
+
+<section class="dashboard-finance" id="balances-pagos" aria-labelledby="balancesPagosTitulo">
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="dashboard-mini-label">MÓDULO PARA TUTORES</span>
+            <h2 id="balancesPagosTitulo">Balances pendientes y pagos</h2>
+        </div>
+        <span class="dashboard-finance-status">Sin datos conectados</span>
+    </div>
+    <p class="dashboard-finance-notice">
+        Esta vista está preparada, pero todavía no está conectada a registros financieros.
+        Los importes y movimientos aparecerán aquí cuando se integre esa información.
+    </p>
+
+    <div class="dashboard-finance-summary">
+        <article class="dashboard-finance-stat"><span>Balance pendiente</span><strong aria-label="Sin datos">—</strong></article>
+        <article class="dashboard-finance-stat"><span>Pagos registrados</span><strong aria-label="Sin datos">—</strong></article>
+        <article class="dashboard-finance-stat"><span>Próximo vencimiento</span><strong aria-label="Sin datos">—</strong></article>
+    </div>
+
+    <div class="dashboard-finance-tables">
+        <article class="dashboard-finance-panel">
+            <h3>Balances pendientes</h3>
+            <div class="dashboard-table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Estudiante</th><th scope="col">Concepto</th><th scope="col">Vencimiento</th><th scope="col">Monto</th></tr></thead>
+                    <tbody><tr><td colspan="4" class="dashboard-finance-empty">Aún no hay balances para mostrar.</td></tr></tbody>
+                </table>
+            </div>
+        </article>
+        <article class="dashboard-finance-panel">
+            <h3>Historial de pagos</h3>
+            <div class="dashboard-table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Fecha</th><th scope="col">Estudiante</th><th scope="col">Referencia</th><th scope="col">Monto</th></tr></thead>
+                    <tbody><tr><td colspan="4" class="dashboard-finance-empty">Aún no hay pagos para mostrar.</td></tr></tbody>
+                </table>
+            </div>
+        </article>
+    </div>
+</section>

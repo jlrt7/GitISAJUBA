@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Noticias, comunicados y novedades del Instituto San Juan Bautista.">
+    <title>Noticias | Instituto San Juan Bautista</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/mainstyle2.css">
+    <link rel="stylesheet" href="/css/noticias.css">
+</head>
+<body class="news-page">
+    <div id="header-container"></div>
+    <div id="menu-container"></div>
+
+    <section class="news-hero">
+        <div class="news-hero-content">
+            <span class="news-label">Actualidad institucional</span>
+            <h1>Noticias y novedades</h1>
+            <p>Un espacio para mantener a estudiantes y familias al tanto de la vida y las actividades del Instituto San Juan Bautista.</p>
+        </div>
+    </section>
+
+    <main class="news-main">
+        <section class="news-intro" aria-labelledby="news-heading">
+            <div>
+                <span class="news-eyebrow">Instituto San Juan Bautista</span>
+                <h2 id="news-heading">Lo que sucede en nuestra comunidad</h2>
+                <p>Aquí encontrarás comunicados, actividades y novedades institucionales de nuestra comunidad educativa.</p>
+            </div>
+        </section>
+
+        <section id="newsList" class="news-list" aria-label="Noticias publicadas" hidden></section>
+        <section class="news-empty" aria-labelledby="news-empty-heading">
+            <div class="news-empty-icon" aria-hidden="true">✦</div>
+            <span class="news-eyebrow">Noticias</span>
+            <h2 id="news-empty-heading">Cargando noticias</h2>
+            <p id="news-empty-message">Estamos consultando las novedades institucionales.</p>
+            <a class="news-contact-link" href="/paginas/contacto.html">Contactar al centro <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="news-explore" aria-labelledby="news-explore-heading">
+            <div class="news-explore-heading">
+                <span class="news-eyebrow">Explora el portal</span>
+                <h2 id="news-explore-heading">Información para la comunidad</h2>
+            </div>
+            <div class="news-links">
+                <a class="news-link-card" href="/paginas/admisiones.html">
+                    <span class="news-link-icon" aria-hidden="true">01</span>
+                    <span>
+                        <strong>Admisiones</strong>
+                        <small>Conoce el proceso y la información para nuevas familias.</small>
+                    </span>
+                    <span class="news-link-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="news-link-card" href="/paginas/ofertas-academicas.html">
+                    <span class="news-link-icon" aria-hidden="true">02</span>
+                    <span>
+                        <strong>Ofertas Académicas</strong>
+                        <small>Explora nuestros niveles y modalidades educativas.</small>
+                    </span>
+                    <span class="news-link-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="news-link-card" href="/paginas/nosotros.html">
+                    <span class="news-link-icon" aria-hidden="true">03</span>
+                    <span>
+                        <strong>Conócenos</strong>
+                        <small>Descubre la historia y la identidad del Instituto.</small>
+                    </span>
+                    <span class="news-link-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/noticias.js"></script>
+</body>
+</html>

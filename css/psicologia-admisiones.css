@@ -1,0 +1,123 @@
+.psychology-student-list {
+    display: grid;
+    gap: 18px;
+}
+
+.psychology-student-card {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgb(25 48 78 / 6%);
+}
+
+.psychology-student-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+}
+
+.psychology-student-heading h2 {
+    margin: 0;
+}
+
+.psychology-student-grade,
+.psychology-student-code {
+    color: #36506e;
+    font-weight: 700;
+}
+
+.psychology-student-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 0 0 18px;
+}
+
+.psychology-student-details div {
+    padding: 12px;
+    background: #f8fafd;
+    border: 1px solid #e5ebf3;
+    border-radius: 9px;
+}
+
+.psychology-student-details dt {
+    margin-bottom: 4px;
+    color: #627188;
+    font-size: 0.86rem;
+}
+
+.psychology-student-details dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.psychology-evaluation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid #e6ebf2;
+}
+
+.psychology-evaluation-form label {
+    display: grid;
+    gap: 6px;
+    color: #36506e;
+    font-weight: 700;
+}
+
+.psychology-evaluation-form input,
+.psychology-evaluation-form textarea {
+    width: 100%;
+    padding: 10px;
+    color: #17243b;
+    background: #fff;
+    border: 1px solid #cbd5e2;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.psychology-evaluation-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.psychology-evaluation-form .psychology-field-wide {
+    grid-column: 1 / -1;
+}
+
+.psychology-evaluation-form button {
+    width: fit-content;
+    padding: 10px 16px;
+    color: #fff;
+    background: #1b5b98;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.psychology-evaluation-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 560px) {
+    .psychology-student-card {
+        padding: 16px;
+    }
+
+    .psychology-evaluation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .psychology-evaluation-form .psychology-field-wide {
+        grid-column: auto;
+    }
+}

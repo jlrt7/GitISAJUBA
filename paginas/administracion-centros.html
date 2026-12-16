@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configuración y administración de centros educativos">
+    <title>Administración de centros | ISJB</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/mainstyle.css">
+</head>
+<body class="admin-page">
+    <div id="header-container"></div>
+    <div id="menu-container"></div>
+
+    <main class="admin-container">
+        <section class="admin-heading">
+            <div>
+                <span class="contact-tag">ADMINISTRACIÓN</span>
+                <h1>Configuración de centros</h1>
+                <p>Gestiona regionales, distritos y centros educativos.</p>
+            </div>
+            <div class="admin-center-page-actions">
+                <a class="admin-secondary" href="/dashboard">Volver al dashboard</a>
+                <button id="logoutAdmin" class="admin-secondary" type="button">Cerrar sesión</button>
+            </div>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel-header">
+                <div>
+                    <h2>Ubicaciones y centros</h2>
+                    <p>Administra localidades, códigos oficiales y datos de cada centro.</p>
+                </div>
+            </div>
+
+            <div id="adminMensaje" class="admin-message" role="status"></div>
+
+            <div class="admin-catalog-list">
+                <details class="admin-catalog-section">
+                    <summary>Ver regionales</summary>
+                    <div class="admin-catalog-content">
+                        <div class="admin-catalog-heading">
+                            <h3>Regionales</h3>
+                            <button id="nuevaRegional" class="admin-secondary" type="button">+ Agregar regional</button>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table admin-catalog-table">
+                                <thead><tr><th>Código</th><th>Regional</th><th>Localidad</th><th>Acciones</th></tr></thead>
+                                <tbody id="regionalesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+                <details class="admin-catalog-section">
+                    <summary>Ver distritos</summary>
+                    <div class="admin-catalog-content">
+                        <div class="admin-catalog-heading">
+                            <h3>Distritos</h3>
+                            <button id="nuevoDistrito" class="admin-secondary" type="button">+ Agregar distrito</button>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table admin-catalog-table">
+                                <thead><tr><th>Código</th><th>Distrito</th><th>Regional</th><th>Localidad</th><th>Acciones</th></tr></thead>
+                                <tbody id="distritosBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+                <details class="admin-catalog-section">
+                    <summary>Ver centros educativos</summary>
+                    <div class="admin-catalog-content">
+                        <div class="admin-catalog-heading">
+                            <h3>Centros educativos</h3>
+                            <button id="nuevoCentro" class="admin-primary" type="button">+ Agregar centro</button>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table admin-centers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código MINERD</th><th>Centro y datos de contacto</th><th>Regional</th><th>Distrito</th><th>Usuarios</th><th>Tanda / sector / zona</th><th>Estado</th><th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="centrosBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <div id="centerModal" class="admin-modal" hidden>
+        <div class="admin-modal-box">
+            <button class="admin-modal-close" id="cerrarCentroModal" type="button" aria-label="Cerrar">×</button>
+            <h2 id="centroModalTitulo">Nuevo centro educativo</h2>
+            <p id="centroMensaje" class="admin-message" role="status"></p>
+            <form id="centroForm" class="admin-form">
+                <input type="hidden" id="centroId">
+                <label>Código MINERD<input id="formCodigoCentro" required maxlength="20"></label>
+                <label>Nombre del centro<input id="formNombreCentro" required maxlength="150"></label>
+                <label>Nombre del director<input id="formNombreDirector" maxlength="150"></label>
+                <label>Teléfono del centro<input id="formTelefonoCentro" type="tel" maxlength="30"></label>
+                <label>Dirección del centro<input id="formDireccionCentro" maxlength="250"></label>
+                <label>Correo del centro<input id="formCorreoCentro" type="email" maxlength="254"></label>
+                <label>Contacto del director<input id="formContactoDirector" maxlength="150" placeholder="Teléfono u otra vía de contacto"></label>
+                <label>Código SIGERD<input id="formCodigoSIGERD" maxlength="30"></label>
+                <label>Distrito
+                    <select id="formDistritoCentro" required>
+                        <option value="">Seleccione un distrito</option>
+                    </select>
+                </label>
+                <label>Tanda
+                    <select id="formTandaCentro" required>
+                        <option value="">Seleccione una tanda</option>
+                        <option value="JEE">Jornada extendida (JEE)</option>
+                        <option value="Matutino">Matutino</option>
+                        <option value="Vespertino">Vespertino</option>
+                        <option value="Nocturno">Nocturno</option>
+                        <option value="Sabatino">Sabatino</option>
+                        <option value="Dominical">Dominical</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </label>
+                <label id="tandaOtraGroup" hidden>Especifique la tanda<input id="formTandaOtra" maxlength="100"></label>
+                <label>Sector
+                    <select id="formSectorCentro" required>
+                        <option value="">Seleccione un sector</option>
+                        <option value="Publico">Público</option>
+                        <option value="Privado">Privado</option>
+                        <option value="Semioficial">Semioficial</option>
+                    </select>
+                </label>
+                <label>Zona
+                    <select id="formZonaCentro" required>
+                        <option value="">Seleccione una zona</option>
+                        <option value="Rural">Rural</option>
+                        <option value="Urbana">Urbana</option>
+                        <option value="Otra">Otra</option>
+                    </select>
+                </label>
+                <label id="zonaOtraGroup" hidden>Especifique la zona<input id="formZonaOtra" maxlength="100"></label>
+                <label id="centroEstadoGroup">Estado
+                    <select id="formEstadoCentro"><option value="1">Activo</option><option value="0">Inactivo</option></select>
+                </label>
+                <div class="admin-form-actions">
+                    <button type="button" class="admin-secondary" id="cancelarCentroModal">Cancelar</button>
+                    <button type="submit" class="admin-primary">Guardar centro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="regionalModal" class="admin-modal" hidden>
+        <div class="admin-modal-box">
+            <button class="admin-modal-close" id="cerrarRegionalModal" type="button" aria-label="Cerrar">×</button>
+            <h2 id="regionalModalTitulo">Nueva regional</h2>
+            <p id="regionalMensaje" class="admin-message" role="status"></p>
+            <form id="regionalForm" class="admin-form">
+                <input type="hidden" id="regionalId">
+                <label>Código<input id="formCodigoRegional" required maxlength="10"></label>
+                <label>Nombre<input id="formNombreRegional" required maxlength="100"></label>
+                <label>Localidad<input id="formLocalidadRegional" required maxlength="120"></label>
+                <div class="admin-form-actions">
+                    <button type="button" class="admin-secondary" id="cancelarRegionalModal">Cancelar</button>
+                    <button type="submit" class="admin-primary">Guardar regional</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="districtModal" class="admin-modal" hidden>
+        <div class="admin-modal-box">
+            <button class="admin-modal-close" id="cerrarDistritoModal" type="button" aria-label="Cerrar">×</button>
+            <h2 id="districtModalTitulo">Nuevo distrito</h2>
+            <p id="distritoMensaje" class="admin-message" role="status"></p>
+            <form id="distritoForm" class="admin-form">
+                <input type="hidden" id="distritoId">
+                <label>Código<input id="formCodigoDistrito" required maxlength="10"></label>
+                <label>Nombre<input id="formNombreDistrito" required maxlength="100"></label>
+                <label>Localidad<input id="formLocalidadDistrito" required maxlength="120"></label>
+                <label>Regional
+                    <select id="formRegionalDistrito" required>
+                        <option value="">Seleccione una regional</option>
+                    </select>
+                </label>
+                <div class="admin-form-actions">
+                    <button type="button" class="admin-secondary" id="cancelarDistritoModal">Cancelar</button>
+                    <button type="submit" class="admin-primary">Guardar distrito</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="/js/layout.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-centros.js"></script>
+</body>
+</html>

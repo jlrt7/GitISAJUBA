@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard personalizado del Instituto San Juan Bautista">
+    <title>Dashboard | ISJB</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/mainstyle.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" aria-label="Navegación del dashboard">
+            <a class="dashboard-brand" href="/" aria-label="Volver al inicio del Instituto San Juan Bautista">
+                <img src="/assets/LOGO-ISJB.png" alt="">
+                <strong>Instituto San Juan Bautista</strong>
+                <span id="dashboardBrandSubtitle">Portal educativo</span>
+            </a>
+            <span class="dashboard-sidebar-label">MENÚ</span>
+            <nav class="dashboard-module-list" id="dashboardCards" aria-label="Módulos del dashboard"></nav>
+            <div class="dashboard-sidebar-links">
+                <a class="dashboard-home-link" href="/">
+                    <span aria-hidden="true">↗</span> Ir al sitio web
+                </a>
+                <button id="dashboardLogout" class="dashboard-logout" type="button">
+                    <span aria-hidden="true">⇥</span> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar-brand">
+                    <img src="/assets/LOGO-ISJB.png" alt="">
+                    <span>Portal institucional</span>
+                </div>
+                <div class="dashboard-user">
+                    <div class="dashboard-avatar" id="dashboardAvatar" aria-hidden="true">U</div>
+                    <div class="dashboard-user-details">
+                        <strong id="usuarioNombre">Usuario</strong>
+                        <span id="usuarioCorreo"></span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-container">
+                <section class="dashboard-hero">
+                    <div class="dashboard-breadcrumb">Portal <span>/</span> <span id="dashboardBreadcrumb">Inicio</span></div>
+                    <span class="dashboard-tag" id="rolEtiqueta">PORTAL EDUCATIVO</span>
+                    <h1 id="dashboardTitulo">Dashboard</h1>
+                    <p id="dashboardDescripcion">Cargando información...</p>
+                </section>
+
+                <section
+                    id="dashboardNotificaciones"
+                    class="dashboard-notifications"
+                    aria-label="Notificaciones"
+                    role="status"
+                    aria-live="polite"
+                    hidden></section>
+
+                <section class="dashboard-stats" id="dashboardStats" aria-label="Resumen del dashboard"></section>
+                <div class="dashboard-workspace">
+                    <section id="dashboardContenido" aria-live="polite"></section>
+                    <aside class="dashboard-quick-panel" aria-labelledby="dashboardQuickTitle">
+                        <div class="dashboard-section-heading">
+                            <span class="dashboard-mini-label">ACCESOS</span>
+                            <h2 id="dashboardQuickTitle">Acciones rápidas</h2>
+                        </div>
+                        <nav class="dashboard-quick-list" id="dashboardQuickActions" aria-label="Accesos rápidos"></nav>
+                    </aside>
+                </div>
+                <div id="dashboardMensaje" class="dashboard-message" role="status"></div>
+            </main>
+
+            <div id="footer-container"></div>
+        </div>
+    </div>
+
+    <template id="dashboardModuleTemplate">
+        <section class="dashboard-module-panel">
+            <div class="dashboard-module-heading">
+                <span class="dashboard-module-icon"></span>
+                <div>
+                    <span class="dashboard-mini-label">MÓDULO SELECCIONADO</span>
+                    <h2></h2>
+                </div>
+            </div>
+            <p class="dashboard-module-description"></p>
+            <p class="dashboard-module-placeholder">Este módulo todavía no tiene información conectada.</p>
+            <a class="dashboard-module-link" hidden></a>
+        </section>
+    </template>
+
+    <script src="/js/layout.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

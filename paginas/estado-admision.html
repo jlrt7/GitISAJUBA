@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Estado del proceso de admisión | ISJB</title>
+
+    <link
+        rel="shortcut icon"
+        href="/assets/LOGO-ISJB.png"
+        type="image/x-icon"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/mainstyle2.css"
+    >
+    <link rel="stylesheet" href="/css/admisiones.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ======================================================
+         HEADER
+         ====================================================== -->
+
+    <div id="header-container"></div>
+
+
+    <!-- ======================================================
+         MENÚ
+         ====================================================== -->
+
+    <div id="menu-container"></div>
+
+
+
+    <main class="admission-status-page">
+
+
+        <!-- ==================================================
+             ENCABEZADO
+             ================================================== -->
+
+        <section class="admission-status-header">
+
+            <div class="admission-status-header-content">
+
+                <span class="admission-status-tag">
+                    PROCESO DE ADMISIÓN
+                </span>
+
+                <h1>
+                    Estado de mi proceso
+                </h1>
+
+                <p>
+                    Consulta el estado de tu solicitud de admisión
+                    utilizando únicamente tu folio de admisión.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CONSULTA
+             ================================================== -->
+
+        <section class="admission-status-content">
+
+            <div class="admission-status-search">
+
+                <div class="status-search-icon">
+                    🔎
+                </div>
+
+                <h2>
+                    Consultar solicitud
+                </h2>
+
+                <p>
+                    Introduce el folio de admisión que recibiste
+                    al completar tu proceso de admisión.
+                </p>
+
+
+                <form
+                    id="statusForm"
+                    class="status-form"
+                >
+
+                    <div class="status-input-group">
+
+                        <label for="applicationNumber">
+                            Folio de admisión
+                        </label>
+
+                        <input
+                            type="text"
+                            id="applicationNumber"
+                            name="numero_solicitud"
+                            placeholder="Ej.: ADM-2026-OCT-08-01"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <small>
+                            Introduce el folio recibido al solicitar admisión.
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="status-search-button"
+                    >
+                        Consultar estado
+                    </button>
+
+                </form>
+
+                <p id="statusLookupMessage" class="admission-form-message" role="status" aria-live="polite"></p>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 RESULTADO
+                 ================================================== -->
+
+            <section
+                id="statusResult"
+                class="status-result"
+                aria-live="polite"
+                hidden
+            >
+
+                <div class="status-result-header">
+
+                    <div>
+
+                        <span class="status-result-label">
+                            SOLICITUD DE ADMISIÓN
+                        </span>
+
+                        <h2 id="resultApplicationNumber">
+                            ADM-2026-OCT-08-01
+                        </h2>
+
+                    </div>
+
+                    <span
+                        id="applicationStatus"
+                        class="application-status status-review"
+                    >
+                        En revisión
+                    </span>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     INFORMACIÓN GENERAL
+                     ========================================== -->
+
+                <div class="status-information-grid">
+
+
+                    <div class="status-information-item">
+
+                        <span>
+                            Solicitante
+                        </span>
+
+                        <strong id="resultApplicant">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-information-item">
+
+                        <span>
+                            Fecha de solicitud
+                        </span>
+
+                        <strong id="resultDate">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-information-item">
+
+                        <span>
+                            Cantidad de estudiantes
+                        </span>
+
+                        <strong id="resultStudents">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-information-item">
+
+                        <span>
+                            Última actualización
+                        </span>
+
+                        <strong id="resultUpdated">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     PROGRESO
+                     ========================================== -->
+
+                <div class="status-progress-section">
+
+                    <h3>
+                        Progreso de la solicitud
+                    </h3>
+
+
+                    <div class="status-timeline">
+
+
+                        <div
+                            class="status-step completed"
+                            data-step="1"
+                        >
+
+                            <div class="status-step-marker">
+                                ✓
+                            </div>
+
+                            <div class="status-step-content">
+
+                                <h4>
+                                    Solicitud recibida
+                                </h4>
+
+                                <p>
+                                    Hemos recibido correctamente
+                                    tu solicitud.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="status-step active"
+                            data-step="2"
+                        >
+
+                            <div class="status-step-marker">
+                                2
+                            </div>
+
+                            <div class="status-step-content">
+
+                                <h4>
+                                    Revisión de documentos
+                                </h4>
+
+                                <p>
+                                    Estamos verificando la
+                                    documentación suministrada.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="status-step"
+                            data-step="3"
+                        >
+
+                            <div class="status-step-marker">
+                                3
+                            </div>
+
+                            <div class="status-step-content">
+
+                                <h4>
+                                    Evaluación
+                                </h4>
+
+                                <p>
+                                    Evaluación y proceso de admisión.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="status-step"
+                            data-step="4"
+                        >
+
+                            <div class="status-step-marker">
+                                4
+                            </div>
+
+                            <div class="status-step-content">
+
+                                <h4>
+                                    Resultado
+                                </h4>
+
+                                <p>
+                                    Consulta el resultado final
+                                    de tu proceso.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     ESTUDIANTES
+                     ========================================== -->
+
+                <div class="status-students-section">
+
+                    <h3>
+                        Estudiantes registrados
+                    </h3>
+
+                    <div id="resultStudentsList">
+
+                        <!--
+                            Los estudiantes serán cargados
+                            posteriormente desde la API.
+                        -->
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     MENSAJE
+                     ========================================== -->
+
+                <div
+                    id="statusMessage"
+                    class="status-message"
+                    aria-live="polite"
+                >
+
+                    <div class="status-message-icon">
+                        ℹ️
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Solicitud en revisión
+                        </strong>
+
+                        <p>
+                            Nuestro equipo está verificando
+                            la información y documentación
+                            suministrada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form id="correctionForm" class="status-correction-form" hidden>
+                    <h3>Documentos que debes corregir</h3>
+                    <p>Registro y Control Académico dejó observaciones. Carga aquí los documentos indicados; el proceso continuará abierto.</p>
+                    <div id="correctionDocuments"></div>
+                    <button type="submit" class="status-search-button">Enviar documentos corregidos</button>
+                    <p id="correctionMessage" role="status" aria-live="polite"></p>
+                </form>
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 AYUDA
+                 ================================================== -->
+
+            <section class="status-help">
+
+                <div class="status-help-icon">
+                    💬
+                </div>
+
+                <div>
+
+                    <h3>
+                        ¿Necesitas ayuda?
+                    </h3>
+
+                    <p>
+                        Si tienes dificultades para consultar
+                        tu solicitud o no encuentras tu folio
+                        de admisión, comunícate con el instituto.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ======================================================
+         FOOTER
+         ====================================================== -->
+
+    <div id="footer-container"></div>
+
+
+
+    <!-- ======================================================
+         SCRIPTS
+         ====================================================== -->
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/layout.js"></script>
+
+    <script src="/js/estado-admision.js"></script>
+
+
+</body>
+
+</html>
