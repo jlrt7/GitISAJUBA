@@ -49,12 +49,15 @@ function crearGaleriaImagenes(noticia) {
     indicador.setAttribute('aria-live', 'polite');
     indicador.textContent = `1 / ${imagenes.length}`;
 
-    const crearControl = (texto, etiqueta, paso) => {
+    const crearControl = (etiqueta, paso) => {
         const boton = document.createElement('button');
         boton.className = `news-carousel-control ${paso < 0 ? 'previous' : 'next'}`;
         boton.type = 'button';
-        boton.textContent = texto;
         boton.setAttribute('aria-label', etiqueta);
+        const icono = document.createElement('span');
+        icono.className = 'news-carousel-chevron';
+        icono.setAttribute('aria-hidden', 'true');
+        boton.append(icono);
         boton.addEventListener('click', () => {
             indiceActual = (indiceActual + paso + imagenes.length) % imagenes.length;
             imagen.src = imagenes[indiceActual];
@@ -67,8 +70,8 @@ function crearGaleriaImagenes(noticia) {
     let indiceActual = 0;
     galeria.append(
         imagen,
-        crearControl('‹', 'Foto anterior', -1),
-        crearControl('›', 'Foto siguiente', 1),
+        crearControl('Foto anterior', -1),
+        crearControl('Foto siguiente', 1),
         indicador
     );
     return galeria;

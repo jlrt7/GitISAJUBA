@@ -337,17 +337,14 @@ body {
    NAVBAR
    ========================================================== */
 
+:has(> .navbar),
 .navbar {
-
-    position: relative;
-
+    position: sticky;
+    top: 0;
     z-index: 1000;
-
+    width: 100%;
     background: var(--azul);
-
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.2);
-
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 
@@ -371,6 +368,7 @@ body {
 .menu > li {
 
     position: relative;
+    
 
 }
 
@@ -970,6 +968,10 @@ body {
 
     height: 40px;
 
+    box-sizing: border-box;
+
+    padding: 0;
+
     display: grid;
 
     place-items: center;
@@ -986,13 +988,40 @@ body {
 
     font: inherit;
 
-    font-size: 30px;
+    font-size: 0;
 
     line-height: 1;
 
     transform: translateY(-50%);
 
     transition: background-color 0.2s ease;
+
+}
+
+.carousel-chevron {
+
+    display: block;
+
+    width: 8px;
+
+    height: 8px;
+
+    flex: 0 0 8px;
+
+    box-sizing: border-box;
+
+    border-top: 2px solid currentColor;
+
+    border-right: 2px solid currentColor;
+
+    transform: rotate(45deg);
+
+}
+
+.carousel-previous .carousel-chevron,
+.instagram-previous .carousel-chevron {
+
+    transform: rotate(-135deg);
 
 }
 
@@ -1666,6 +1695,10 @@ body {
 
     height: 36px;
 
+    box-sizing: border-box;
+
+    padding: 0;
+
     align-items: center;
 
     justify-content: center;
@@ -1680,7 +1713,7 @@ body {
 
     cursor: pointer;
 
-    font-size: 28px;
+    font-size: 0;
 
     line-height: 1;
 
@@ -9553,7 +9586,7 @@ NAVEGACIÓN INTERNA - NOSOTROS
 
 position: sticky;
 
-top: 0;
+top: 95px;
 
 z-index: 900;
 
@@ -9600,7 +9633,7 @@ transition: .25s;
 
 }
 
-.about-nav a {
+.about-nav a:hover {
 
 background: var(--azul);
 

@@ -170,6 +170,7 @@
     display: grid;
     width: 42px;
     height: 42px;
+    box-sizing: border-box;
     padding: 0;
     transform: translateY(-50%);
     place-items: center;
@@ -179,8 +180,22 @@
     color: #fff;
     cursor: pointer;
     font: inherit;
-    font-size: 1.8rem;
+    font-size: 0;
     line-height: 1;
+}
+
+.news-carousel-chevron {
+    display: block;
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.news-carousel-control.previous .news-carousel-chevron {
+    transform: rotate(-135deg);
 }
 
 .news-carousel-control.previous {

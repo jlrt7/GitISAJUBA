@@ -3,6 +3,10 @@
 <html lang="es">
 
 <head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
 
 <meta charset="UTF-8">
 
@@ -15,7 +19,7 @@
       href="/css/mainstyle.css">
 
 <link rel="stylesheet"
-      href="/css/directores_flip.css">
+      href="/css/directores_flip.css?v=flip-fix-7">
 
 </head>
 
@@ -1776,6 +1780,14 @@ document.addEventListener("DOMContentLoaded", () => {
     directorCards.forEach(card => {
 
         const buttons = card.querySelectorAll(".director-bio-btn");
+        const front = card.querySelector(".director-card-front");
+        const back = card.querySelector(".director-card-back");
+
+        const isFlipped = card.classList.contains("is-flipped");
+        front.inert = isFlipped;
+        back.inert = !isFlipped;
+        front.setAttribute("aria-hidden", isFlipped ? "true" : "false");
+        back.setAttribute("aria-hidden", isFlipped ? "false" : "true");
 
         buttons.forEach(button => {
 
@@ -1785,6 +1797,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.stopPropagation();
 
                 const flipped = card.classList.toggle("is-flipped");
+
+                front.inert = flipped;
+                back.inert = !flipped;
+                front.setAttribute("aria-hidden", flipped ? "true" : "false");
+                back.setAttribute("aria-hidden", flipped ? "false" : "true");
 
                 card.setAttribute(
                     "aria-label",
