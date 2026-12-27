@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dashboard personalizado del Instituto San Juan Bautista">
@@ -51,6 +55,14 @@
                     <h1 id="dashboardTitulo">Dashboard</h1>
                     <p id="dashboardDescripcion">Cargando información...</p>
                 </section>
+
+                <section
+                    id="dashboardNotificaciones"
+                    class="dashboard-notifications"
+                    aria-label="Notificaciones"
+                    role="status"
+                    aria-live="polite"
+                    hidden></section>
 
                 <section class="dashboard-stats" id="dashboardStats" aria-label="Resumen del dashboard"></section>
                 <div class="dashboard-workspace">

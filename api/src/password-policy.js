@@ -11,6 +11,9 @@ export function validatePassword(password) {
     if (!/\p{N}/u.test(password)) {
         return 'La contraseña debe incluir al menos un número';
     }
+    if (/['";#]|--|\/\*|\*\//u.test(password)) {
+        return 'La contraseña no puede incluir comillas, punto y coma, # ni secuencias de comentarios SQL (--, /* o */)';
+    }
     if (!/[^\p{L}\p{N}\s]/u.test(password)) {
         return 'La contraseña debe incluir al menos un carácter especial';
     }

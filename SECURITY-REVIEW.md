@@ -9,8 +9,11 @@ Revisión de autenticación, sesiones, control de acceso, configuración de desp
 | Severidad | Hallazgo | Estado |
 |---|---|---|
 | Alta | Las sesiones podían conservar privilegios después de desactivar una cuenta, cambiar su rol o restablecer su contraseña. | Corregido: cada solicitud protegida y la consulta de sesión vuelven a validar estado, rol y huella de contraseña contra SQL Server. La sesión y su cookie se invalidan al detectar cambios. |
+| Baja | El servidor estático podía exponer archivos internos del proyecto mediante rutas codificadas que evitaban el bloqueo de `/api`. | Corregido el 2026-11-02: Express solo publica `assets`, `componentes`, `css`, `js`, `paginas` y `index.html`. La prueba de regresión verifica la ruta codificada y `database.sql`. |
 
 La corrección se implementó en [api/src/middleware/auth.middleware.js](./api/src/middleware/auth.middleware.js) y se conecta al inicio de sesión/consulta de sesión en [api/src/controllers/auth.controllers.js](./api/src/controllers/auth.controllers.js). Las pruebas están en [api/test/auth-middleware.test.js](./api/test/auth-middleware.test.js).
+
+La restricción de archivos públicos está en [api/src/app.js](./api/src/app.js) y su prueba en [api/test/static-serving.test.js](./api/test/static-serving.test.js). La suite del backend pasó con 10 pruebas.
 
 ## Condiciones antes de publicar
 
@@ -22,4 +25,4 @@ La corrección se implementó en [api/src/middleware/auth.middleware.js](./api/s
 
 ## Estado de publicación
 
-La vulnerabilidad confirmada de sesiones queda corregida en el código. No se recomienda publicar todavía: falta verificar los secretos y la configuración real de despliegue, sustituir el almacén de sesiones en memoria y resolver o aceptar formalmente el advisory residual de MSAL.
+Las vulnerabilidades confirmadas de sesiones y exposición de archivos internos quedan corregidas en el código. No se recomienda publicar todavía: falta verificar los secretos y la configuración real de despliegue, sustituir el almacén de sesiones en memoria y resolver o aceptar formalmente el advisory residual de MSAL.

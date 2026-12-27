@@ -1,6 +1,15 @@
 import express from 'express';
 import {
     dashboard,
+    listarRegionales,
+    crearRegional,
+    actualizarRegional,
+    crearDistrito,
+    actualizarDistrito,
+    listarDistritos,
+    listarCentros,
+    crearCentro,
+    actualizarCentro,
     listarUsuarios,
     crearUsuario,
     actualizarUsuario,
@@ -13,6 +22,15 @@ const router = express.Router();
 
 router.use(requireAdmin);
 router.get('/dashboard', dashboard);
+router.get('/regionales', listarRegionales);
+router.post('/regionales', crearRegional);
+router.put('/regionales/:id', actualizarRegional);
+router.post('/distritos', crearDistrito);
+router.get('/distritos', listarDistritos);
+router.put('/distritos/:id', actualizarDistrito);
+router.get('/centros', listarCentros);
+router.post('/centros', crearCentro);
+router.put('/centros/:id', actualizarCentro);
 router.get('/usuarios', listarUsuarios);
 router.post('/usuarios', crearUsuario);
 router.put('/usuarios/:id', actualizarUsuario);

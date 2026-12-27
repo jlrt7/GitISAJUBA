@@ -18,6 +18,22 @@ test('requires uppercase, lowercase, number, and a special character', () => {
     assert.equal(validatePassword('ContraseñaÑ1!'), null);
 });
 
+test('rejects SQL quote, statement separator, and comment syntax', () => {
+    for (const password of [
+        "ClaveSegura1!'",
+        'ClaveSegura1!"',
+        'ClaveSegura1!;',
+        'ClaveSegura1!#',
+        'ClaveSegura1!--',
+        'ClaveSegura1!/*',
+        'ClaveSegura1!*/'
+    ]) {
+        assert.match(validatePassword(password), /no puede incluir/);
+    }
+    assert.equal(validatePassword('Clave-Segura1!'), null);
+    assert.equal(validatePassword('Clave/Segura1!'), null);
+});
+
 test('rejects non-string values', () => {
     assert.match(validatePassword(null), /al menos 8 caracteres/);
 });

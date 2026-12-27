@@ -135,8 +135,8 @@ body {
    ========================================================== */
 
 .logo {
-    width: 150px;
-    height: 120px;
+    width: 110px;
+    height: 105px;
 
     flex-shrink: 0;
 
@@ -144,14 +144,10 @@ body {
     align-items: center;
     justify-content: center;
 
-    padding: 8px;
-
-    background: rgba(255, 255, 255, 0.94);
-
-    border-radius: 8px;
-
-    box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.25);
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
 
     text-decoration: none;
 
@@ -241,8 +237,8 @@ body {
     }
 
     .logo {
-        width: 125px;
-        height: 100px;
+        width: 90px;
+        height: 85px;
     }
 
     .img_logo {
@@ -283,12 +279,8 @@ body {
     /* LOGO */
 
     .logo {
-        width: 105px;
-        height: 80px;
-
-        padding: 6px;
-
-        border-radius: 7px;
+        width: 65px;
+        height: 60px;
     }
 
 
@@ -326,8 +318,8 @@ body {
     }
 
     .logo {
-        width: 82px;
-        height: 62px;
+        width: 60px;
+        height: 56px;
     }
 
     .img_logo {
@@ -345,17 +337,14 @@ body {
    NAVBAR
    ========================================================== */
 
+:has(> .navbar),
 .navbar {
-
-    position: relative;
-
+    position: sticky;
+    top: 0;
     z-index: 1000;
-
+    width: 100%;
     background: var(--azul);
-
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.2);
-
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 
@@ -379,6 +368,7 @@ body {
 .menu > li {
 
     position: relative;
+    
 
 }
 
@@ -978,6 +968,10 @@ body {
 
     height: 40px;
 
+    box-sizing: border-box;
+
+    padding: 0;
+
     display: grid;
 
     place-items: center;
@@ -994,13 +988,40 @@ body {
 
     font: inherit;
 
-    font-size: 30px;
+    font-size: 0;
 
     line-height: 1;
 
     transform: translateY(-50%);
 
     transition: background-color 0.2s ease;
+
+}
+
+.carousel-chevron {
+
+    display: block;
+
+    width: 8px;
+
+    height: 8px;
+
+    flex: 0 0 8px;
+
+    box-sizing: border-box;
+
+    border-top: 2px solid currentColor;
+
+    border-right: 2px solid currentColor;
+
+    transform: rotate(45deg);
+
+}
+
+.carousel-previous .carousel-chevron,
+.instagram-previous .carousel-chevron {
+
+    transform: rotate(-135deg);
 
 }
 
@@ -1507,6 +1528,264 @@ body {
 
 
 /* ==========================================================
+   PUBLICACIONES DE INSTAGRAM
+   ========================================================== */
+
+.instagram-section {
+
+    max-width: 1240px;
+
+    margin: 0 auto;
+
+    padding: 8px 24px 64px;
+
+    text-align: center;
+
+}
+
+
+.instagram-section h2 {
+
+    margin-bottom: 12px;
+
+    color: var(--azul);
+
+    font-size: clamp(28px, 3vw, 36px);
+
+    line-height: 1.2;
+
+}
+
+
+.instagram-section h2::after {
+
+    content: "";
+
+    display: block;
+
+    width: 60px;
+
+    height: 4px;
+
+    margin: 12px auto 0;
+
+    background: var(--rojo);
+
+}
+
+
+.instagram-intro {
+
+    margin: 0 auto 24px;
+
+    color: var(--gris-texto);
+
+}
+
+
+.instagram-carousel {
+
+    position: relative;
+
+    width: min(100%, 1120px);
+
+    margin: 0 auto;
+
+    padding: 0 24px;
+
+}
+
+
+.instagram-accordion {
+
+    display: flex;
+
+    gap: 16px;
+
+    overflow-x: auto;
+
+    padding: 8px 4px 16px;
+
+    scroll-behavior: smooth;
+
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+
+}
+
+
+.instagram-accordion::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+.instagram-panel {
+
+    display: flex;
+
+    min-width: calc((100% - 48px) / 4);
+
+    height: 320px;
+
+    flex: 0 0 calc((100% - 48px) / 4);
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: var(--blanco);
+
+    box-shadow: 0 8px 24px rgba(0, 45, 98, 0.12);
+
+    scroll-snap-align: start;
+
+}
+
+
+.instagram-post {
+
+    display: flex;
+
+    min-width: 0;
+
+    width: 100%;
+
+    flex: 1 1 auto;
+
+    justify-content: center;
+
+    padding: 0;
+
+}
+
+
+.instagram-post iframe {
+
+    display: block;
+
+    width: 100%;
+
+    height: 390px;
+
+    min-height: 390px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: var(--blanco);
+
+}
+
+
+.instagram-control {
+
+    position: absolute;
+
+    z-index: 1;
+
+    top: 45%;
+
+    display: flex;
+
+    width: 36px;
+
+    height: 36px;
+
+    box-sizing: border-box;
+
+    padding: 0;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 0;
+
+    background: var(--azul);
+
+    color: var(--blanco);
+
+    cursor: pointer;
+
+    font-size: 0;
+
+    line-height: 1;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+
+.instagram-control:hover {
+
+    background: var(--azul-hover);
+
+}
+
+
+.instagram-previous {
+
+    left: -12px;
+
+}
+
+
+.instagram-next {
+
+    right: -12px;
+
+}
+
+
+.instagram-profiles {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px 24px;
+
+}
+
+
+.instagram-profiles a {
+
+    color: var(--azul);
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+
+.instagram-profiles a:hover {
+
+    color: var(--rojo);
+
+    text-decoration: underline;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instagram-accordion {
+        scroll-behavior: auto;
+    }
+
+}
+
+
+/* ==========================================================
    TABLETS
    ========================================================== */
 
@@ -1535,6 +1814,21 @@ body {
         grid-template-columns:
             repeat(2, 1fr);
 
+    }
+
+
+    .instagram-section {
+
+        padding-right: 32px;
+
+        padding-left: 32px;
+
+    }
+
+
+    .instagram-panel {
+        min-width: calc((100% - 32px) / 3);
+        flex-basis: calc((100% - 32px) / 3);
     }
 
 
@@ -1575,9 +1869,9 @@ body {
 
     .logo {
 
-        width: 88px;
+        width: 65px;
 
-        height: 66px;
+        height: 60px;
 
     }
 
@@ -1848,6 +2142,52 @@ body {
     .services-grid {
 
         grid-template-columns: 1fr;
+
+    }
+
+
+    .instagram-section {
+
+        padding: 8px 12px 48px;
+
+    }
+
+
+    .instagram-carousel {
+
+        padding-right: 20px;
+
+        padding-left: 20px;
+
+    }
+
+
+    .instagram-accordion {
+
+        width: calc(100% + 32px);
+
+        margin-right: -32px;
+
+    }
+
+
+    .instagram-panel {
+        min-width: min(78vw, 340px);
+        height: 320px;
+        flex-basis: min(78vw, 340px);
+    }
+
+
+    .instagram-previous {
+
+        left: -8px;
+
+    }
+
+
+    .instagram-next {
+
+        right: -8px;
 
     }
 
@@ -8445,12 +8785,11 @@ body {
 
     padding: 8px;
 
-    background: var(--blanco);
+    background: transparent;
 
-    border-radius: 8px;
+    border-radius: 0;
 
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, .20);
+    box-shadow: none;
 
     z-index: 2;
 
@@ -8692,6 +9031,55 @@ body {
 
     transition: .25s;
 
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--gris-texto);
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: rgba(0, 45, 98, .08);
+    color: var(--azul);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--azul-claro);
+    outline-offset: 1px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.password-toggle svg[hidden] {
+    display: none;
 }
 
 
@@ -9095,6 +9483,7 @@ body {
 .auth-form { text-align:left; display:grid; gap:12px; }
 .auth-form label { font-weight:600; color:var(--negro); }
 .auth-form input { width:100%; padding:13px 14px; border:1px solid var(--gris); border-radius:7px; font-size:15px; outline:none; }
+.auth-form .password-field input { padding-right:48px; }
 .auth-form input:focus { border-color:var(--azul-claro); box-shadow:0 0 0 3px rgba(0,87,168,.12); }
 .auth-back { display:inline-block; margin-top:22px; color:var(--azul); font-weight:600; text-decoration:none; }
 .auth-back:hover { color:var(--rojo); }
@@ -9124,7 +9513,7 @@ body {
 .admin-message.success { color:#18733b; }
 .admin-message.error { color:var(--rojo); }
 .admin-table-wrap { overflow-x:auto; }
-.admin-table { width:100%; border-collapse:collapse; min-width:950px; }
+.admin-table { width:100%; border-collapse:collapse; min-width:1120px; }
 .admin-table th,.admin-table td { padding:13px 10px; border-bottom:1px solid var(--gris); text-align:left; vertical-align:middle; }
 .admin-table th { background:#f8fafc; color:var(--azul); font-size:14px; }
 .admin-table td { font-size:14px; }
@@ -9143,13 +9532,40 @@ body {
 .admin-form { display:grid; gap:13px; }
 .admin-form label { display:grid; gap:6px; font-weight:600; }
 .admin-form [hidden] { display:none; }
-.admin-form input,.admin-form select { width:100%; padding:11px 12px; border:1px solid var(--gris); border-radius:6px; font-size:14px; }
+.admin-form input,.admin-form select,.admin-form textarea { width:100%; padding:11px 12px; border:1px solid var(--gris); border-radius:6px; font:inherit; font-size:14px; }
+.admin-form textarea { resize:vertical; }
+.admin-form .admin-checkbox-label { display:flex; align-items:center; gap:10px; }
+.admin-form .admin-checkbox-label input { width:auto; }
+.admin-news-panel { margin-top:25px; }
+.admin-news-modal { width:min(100%,720px); }
+.admin-news-table { min-width:720px; }
+.admin-news-table td:first-child { max-width:320px; overflow-wrap:anywhere; }
+.admin-news-image-preview { display:block; width:min(100%,400px); max-height:260px; margin:0 auto; border-radius:8px; object-fit:cover; }
+.admin-form input[type=file] { padding:8px; background:#f8fafc; }
+.publicista-page-actions { display:flex; align-items:center; gap:10px; }
+.publicista-back-link { display:inline-block; text-decoration:none; }
 .admin-form-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+.admin-centers-table { min-width:900px; }
+.admin-catalog-list { display:grid; gap:12px; }
+.admin-catalog-section { border:1px solid #dfe4ea; border-radius:8px; overflow:hidden; }
+.admin-catalog-section > summary { padding:15px 18px; background:#f5f7fa; color:var(--azul); font-weight:700; cursor:pointer; }
+.admin-catalog-section[open] > summary { border-bottom:1px solid #dfe4ea; }
+.admin-catalog-content { padding:16px; }
+.admin-catalog-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.admin-catalog-heading h3 { margin:0; color:var(--azul); }
+.admin-catalog-table { min-width:560px; }
+.admin-center-summary { display:block; max-width:380px; color:var(--gris-texto); font-size:12px; }
+.admin-center-info { padding:10px 12px; border-radius:6px; background:#e8eef6; color:var(--azul); font-size:14px; }
+.admin-center-page-actions { display:flex; align-items:center; gap:10px; }
+.admin-center-page-actions a { display:inline-block; text-decoration:none; }
 
 @media (max-width: 800px) {
     .admin-stats { grid-template-columns:1fr; }
     .admin-heading,.admin-panel-header { flex-direction:column; align-items:flex-start; }
     .admin-heading .admin-secondary { align-self:stretch; }
+    .admin-center-page-actions { width:100%; flex-direction:column; align-items:stretch; }
+    .publicista-page-actions { width:100%; flex-direction:column; align-items:stretch; }
+    .admin-catalog-heading { align-items:stretch; flex-direction:column; }
 }
 @media (max-width: 600px) {
     .auth-card { padding:28px 20px; }
@@ -9170,7 +9586,7 @@ NAVEGACIÓN INTERNA - NOSOTROS
 
 position: sticky;
 
-top: 0;
+top: 95px;
 
 z-index: 900;
 
@@ -9217,7 +9633,7 @@ transition: .25s;
 
 }
 
-.about-nav a {
+.about-nav a:hover {
 
 background: var(--azul);
 

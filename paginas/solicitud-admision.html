@@ -2,6 +2,10 @@
 <html lang="es">
 
 <head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,7 +16,8 @@
           type="image/x-icon">
 
     <link rel="stylesheet"
-          href="/css/mainstyle2.css">
+          href="/css/mainstyle.css">
+    <link rel="stylesheet" href="/css/admisiones.css">
 </head>
 
 <body>
@@ -306,7 +311,10 @@
                             type="tel"
                             id="whatsapp"
                             name="whatsapp"
-                            placeholder="Ej.: 809-000-0000"
+                            placeholder="Ej.: +18090000000"
+                            pattern="\+[1-9][0-9]{7,14}"
+                            title="Incluya el código de país, por ejemplo +18090000000"
+                            required
                         >
 
                     </div>
@@ -515,6 +523,13 @@
 
 </section>
 
+<p class="admission-technical-note">
+    <strong>Admisión técnico profesional:</strong>
+    para 4to Técnico solo se reciben solicitudes en Multimedia y Comunicación Visual
+    o Producción Audiovisual y Escenografía. Para 5to y 6to Técnico, el estudiante
+    debe proceder del mismo título profesional solicitado.
+</p>
+
 
 <!-- =================================================
      3. DOCUMENTOS DEL SOLICITANTE
@@ -722,7 +737,7 @@
 
 </section>
 
-
+<p id="admissionFormMessage" class="admission-form-message" role="status" aria-live="polite"></p>
 
 
         </form>

@@ -1,6 +1,6 @@
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { createAuthMiddleware, crearHuellaCredencial } from '../src/middleware/auth.middleware.js';
+import { createAuthMiddleware, crearHuellaCredencial, ROLES } from '../src/middleware/auth.middleware.js';
 
 const usuarioBase = {
     id: 7,
@@ -12,6 +12,11 @@ const usuarioBase = {
     estado: true,
     password_hash: 'hash-actual'
 };
+
+test('reconoce los roles especializados como válidos', () => {
+    assert.ok(ROLES.includes('psicologia'));
+    assert.ok(ROLES.includes('publicista'));
+});
 
 function crearDependencias(usuarioActual = usuarioBase) {
     const pool = {

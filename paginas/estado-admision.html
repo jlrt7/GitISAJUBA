@@ -2,8 +2,13 @@
 <html lang="es">
 
 <head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
 
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
 
     <meta
         name="viewport"
@@ -22,6 +27,7 @@
         rel="stylesheet"
         href="/css/mainstyle.css"
     >
+    <link rel="stylesheet" href="/css/admisiones.css">
 
 </head>
 
@@ -65,7 +71,7 @@
 
                 <p>
                     Consulta el estado de tu solicitud de admisión
-                    utilizando tu número de solicitud.
+                    utilizando únicamente tu folio de admisión.
                 </p>
 
             </div>
@@ -91,7 +97,7 @@
                 </h2>
 
                 <p>
-                    Introduce el número de solicitud que recibiste
+                    Introduce el folio de admisión que recibiste
                     al completar tu proceso de admisión.
                 </p>
 
@@ -104,25 +110,23 @@
                     <div class="status-input-group">
 
                         <label for="applicationNumber">
-                            Número de solicitud
+                            Folio de admisión
                         </label>
 
                         <input
                             type="text"
                             id="applicationNumber"
                             name="numero_solicitud"
-                            placeholder="Ej.: ADM-2026-00001"
+                            placeholder="Ej.: ADM-2026-OCT-08-01"
                             autocomplete="off"
                             required
                         >
 
                         <small>
-                            El número de solicitud tiene el formato
-                            ADM-AÑO-NÚMERO.
+                            Introduce el folio recibido al solicitar admisión.
                         </small>
 
                     </div>
-
 
                     <button
                         type="submit"
@@ -132,6 +136,8 @@
                     </button>
 
                 </form>
+
+                <p id="statusLookupMessage" class="admission-form-message" role="status" aria-live="polite"></p>
 
             </div>
 
@@ -157,7 +163,7 @@
                         </span>
 
                         <h2 id="resultApplicationNumber">
-                            ADM-2026-00001
+                            ADM-2026-OCT-08-01
                         </h2>
 
                     </div>
@@ -387,6 +393,7 @@
                 <div
                     id="statusMessage"
                     class="status-message"
+                    aria-live="polite"
                 >
 
                     <div class="status-message-icon">
@@ -408,6 +415,14 @@
                     </div>
 
                 </div>
+
+                <form id="correctionForm" class="status-correction-form" hidden>
+                    <h3>Documentos que debes corregir</h3>
+                    <p>Registro y Control Académico dejó observaciones. Carga aquí los documentos indicados; el proceso continuará abierto.</p>
+                    <div id="correctionDocuments"></div>
+                    <button type="submit" class="status-search-button">Enviar documentos corregidos</button>
+                    <p id="correctionMessage" role="status" aria-live="polite"></p>
+                </form>
 
             </section>
 
@@ -431,7 +446,7 @@
 
                     <p>
                         Si tienes dificultades para consultar
-                        tu solicitud o no encuentras tu número
+                        tu solicitud o no encuentras tu folio
                         de admisión, comunícate con el instituto.
                     </p>
 

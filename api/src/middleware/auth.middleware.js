@@ -9,7 +9,9 @@ export const ROLES = Object.freeze([
     'estudiante',
     'docente',
     'coordinador_docente',
-    'registro_control_academico'
+    'registro_control_academico',
+    'psicologia',
+    'publicista'
 ]);
 
 export function crearHuellaCredencial(passwordHash) {
@@ -46,9 +48,12 @@ export function createAuthMiddleware(getConnection = getDBConnection) {
         const result = await pool.request()
             .input('id', usuarioSesion.id)
             .query(`
-                SELECT id, usuario, nombre, correo, rol, puesto, estado, password_hash
-                FROM dbo.usuarios
-                WHERE id = @id
+                SELECT u.id, u.usuario, u.nombre, u.correo, u.rol, u.puesto,
+                       u.estado, u.password_hash, u.Fk_Centro AS centro_id,
+                       c.Nombre AS centro_nombre
+                FROM dbo.usuarios u
+                LEFT JOIN dbo.Centros_Educativos c ON c.Id = u.Fk_Centro
+                WHERE u.id = @id
             `);
         const usuarioActual = result.recordset[0];
         const sesionValida = usuarioActual &&
@@ -71,7 +76,9 @@ export function createAuthMiddleware(getConnection = getDBConnection) {
             nombre: usuarioActual.nombre,
             correo: usuarioActual.correo,
             rol: usuarioActual.rol,
-            puesto: usuarioActual.puesto
+            puesto: usuarioActual.puesto,
+            centro_id: usuarioActual.centro_id,
+            centro_nombre: usuarioActual.centro_nombre
         };
         return true;
     }

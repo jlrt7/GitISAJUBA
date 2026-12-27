@@ -7,7 +7,7 @@ dotenv.config();
 
 const usuario = process.env.ADMIN_USER || 'admin';
 const nombre = process.env.ADMIN_NAME || 'Administrador';
-const correo = process.env.ADMIN_EMAIL || 'admin@isjb.edu.do';
+const correo = process.env.ADMIN_EMAIL || 'admin@isajuba.edu.do';
 const password = process.env.ADMIN_PASSWORD;
 
 if (!password) {

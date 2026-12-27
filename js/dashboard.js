@@ -46,8 +46,146 @@ const CONFIG_ROLES = {
         titulo: 'Dashboard de Registro y Control Académico',
         descripcion: 'Gestión del equipo responsable del registro y control académico institucional.',
         vista: 'registro-control-academico'
+    },
+    psicologia: {
+        nombre: 'Psicología',
+        titulo: 'Dashboard de Psicología',
+        descripcion: 'Gestión de las evaluaciones psicológicas de admisión correspondientes al nivel asignado.',
+        vista: 'psicologia'
+    },
+    publicista: {
+        nombre: 'Publicista',
+        titulo: 'Dashboard del publicista',
+        descripcion: 'Gestión y publicación de noticias institucionales.',
+        vista: 'publicista'
     }
 };
+
+const PUESTOS_PSICOLOGIA = [
+    'secundario_1er_ciclo',
+    'secundario_2do_ciclo',
+    'nivel_primario',
+    'nivel_inicial',
+    'nivel_tecnico_profesional'
+];
+
+function configuracionNotificacion(usuario) {
+    if (usuario.rol === 'director') {
+        return {
+            href: '/dashboard/director/noticias-autorizacion',
+            texto: cantidad => cantidad === 1
+                ? 'Hay una noticia esperando autorización de publicación.'
+                : `Hay ${cantidad} noticias esperando autorización de publicación.`,
+            accion: 'Revisar noticias'
+        };
+    }
+
+    if (
+        usuario.rol === 'registro_control_academico' &&
+        usuario.puesto === 'encargado'
+    ) {
+        return {
+            href: '/dashboard/admisiones',
+            texto: cantidad => cantidad === 1
+                ? 'Hay una solicitud nueva o reenviada pendiente de revisión.'
+                : `Hay ${cantidad} solicitudes nuevas o reenviadas pendientes de revisión.`,
+            accion: 'Revisar admisiones'
+        };
+    }
+
+    if (
+        usuario.rol === 'psicologia' &&
+        PUESTOS_PSICOLOGIA.includes(usuario.puesto)
+    ) {
+        return {
+            href: '/dashboard/psicologia/admisiones',
+            texto: cantidad => cantidad === 1
+                ? 'Hay un estudiante esperando que se programe su evaluación de admisión.'
+                : `Hay ${cantidad} estudiantes esperando que se programe su evaluación de admisión.`,
+            accion: 'Ver evaluaciones'
+        };
+    }
+
+    return null;
+}
+
+function mostrarNotificacion(contenedor, configuracion, cantidad) {
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'dashboard-notification';
+
+    const contador = document.createElement('span');
+    contador.className = 'dashboard-notification-count';
+    contador.textContent = String(cantidad);
+    contador.setAttribute('aria-hidden', 'true');
+
+    const texto = document.createElement('p');
+    texto.textContent = configuracion.texto(cantidad);
+
+    const enlace = document.createElement('a');
+    enlace.href = configuracion.href;
+    enlace.textContent = configuracion.accion;
+
+    tarjeta.append(contador, texto, enlace);
+    contenedor.replaceChildren(tarjeta);
+    contenedor.hidden = false;
+}
+
+async function cargarNotificaciones(usuario) {
+    const contenedor = document.getElementById('dashboardNotificaciones');
+    const configuracion = configuracionNotificacion(usuario);
+    if (!configuracion) return;
+
+    let ultimaCantidad = null;
+    let hayError = false;
+
+    const actualizar = async () => {
+        try {
+            const response = await fetch('/api/dashboard/notificaciones', {
+                credentials: 'include',
+                cache: 'no-store'
+            });
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = '/login';
+                return;
+            }
+            if (!response.ok || !data.ok) {
+                throw new Error(data.mensaje || 'No se pudieron cargar las notificaciones.');
+            }
+
+            const cantidad = Number(data.cantidad);
+            if (!Number.isSafeInteger(cantidad) || cantidad < 0) {
+                throw new Error('El servidor devolvió un conteo de notificaciones no válido.');
+            }
+
+            if (cantidad === ultimaCantidad && !hayError) return;
+            ultimaCantidad = cantidad;
+            hayError = false;
+
+            if (cantidad === 0) {
+                contenedor.replaceChildren();
+                contenedor.hidden = true;
+                return;
+            }
+
+            mostrarNotificacion(contenedor, configuracion, cantidad);
+        } catch (error) {
+            if (!hayError) {
+                console.error('No se pudieron actualizar las notificaciones del dashboard:', error);
+                const aviso = document.createElement('p');
+                aviso.className = 'dashboard-notification-error';
+                aviso.textContent = 'No se pudieron cargar las notificaciones. Intenta actualizar el dashboard.';
+                contenedor.replaceChildren(aviso);
+                contenedor.hidden = false;
+                hayError = true;
+            }
+        }
+    };
+
+    await actualizar();
+    window.setInterval(actualizar, 60000);
+}
 
 function mostrarModulo(modulo, finanzas) {
     const contenido = document.getElementById('dashboardContenido');
@@ -149,9 +287,10 @@ async function renderDashboard(data) {
             descripcion: card.querySelector('p').textContent.trim(),
             href: card.getAttribute('href')
         }));
-    const modulosVisibles = rol === 'registro_control_academico' && data.usuario.puesto !== 'encargado'
-        ? []
-        : modulos;
+    const puestoSinModulos =
+        (rol === 'registro_control_academico' && data.usuario.puesto !== 'encargado') ||
+        (rol === 'psicologia' && !PUESTOS_PSICOLOGIA.includes(data.usuario.puesto));
+    const modulosVisibles = puestoSinModulos ? [] : modulos;
     const finanzas = vista.content.querySelector('.dashboard-finance');
     const listaModulos = document.getElementById('dashboardCards');
     const accionesRapidas = document.getElementById('dashboardQuickActions');
@@ -238,6 +377,8 @@ async function renderDashboard(data) {
             { icono: '⌂', etiqueta: 'Centro', valor: 'ISJB', descripcion: 'Instituto San Juan Bautista' }
         ].forEach((stat) => statsSection.append(crearTarjetaEstadistica(stat)));
     }
+
+    cargarNotificaciones(data.usuario);
 }
 
 async function cargarDashboard() {

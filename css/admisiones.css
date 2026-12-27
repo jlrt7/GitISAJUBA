@@ -1,0 +1,358 @@
+.admissions-dashboard-page {
+    min-height: 100vh;
+    background: #f3f6fb;
+    color: #17243b;
+}
+
+.admissions-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px clamp(20px, 5vw, 72px);
+    background: #fff;
+    border-bottom: 1px solid #dfe6f0;
+}
+
+.admissions-dashboard-header a,
+.admissions-dashboard-header button {
+    color: #174a88;
+    font: inherit;
+    font-weight: 700;
+}
+
+.admissions-dashboard-header button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.admissions-dashboard-main {
+    width: min(1440px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 38px 0 64px;
+}
+
+.admissions-dashboard-heading {
+    margin-bottom: 24px;
+}
+
+.admissions-dashboard-heading > span {
+    color: #2867a8;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.admissions-dashboard-heading h1 {
+    margin: 8px 0;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.admissions-dashboard-heading p,
+.admissions-empty p {
+    color: #58677d;
+}
+
+.admissions-feedback {
+    min-height: 1.5em;
+    color: #174a88;
+}
+
+.admissions-feedback.is-error {
+    color: #a32020;
+}
+
+.admissions-workspace {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.admissions-list-panel,
+.admission-detail {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgb(25 48 78 / 6%);
+}
+
+.admissions-list-panel h2,
+.admission-detail h2 {
+    margin-top: 0;
+}
+
+.admissions-list {
+    display: grid;
+    gap: 10px;
+}
+
+.admission-list-item {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    color: inherit;
+    background: #f8fafd;
+    border: 1px solid #e1e8f1;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.admission-list-item.is-active {
+    border-color: #2867a8;
+    box-shadow: inset 3px 0 #2867a8;
+}
+
+.admission-list-item strong {
+    color: #174a88;
+}
+
+.admission-list-item span,
+.admission-list-item small {
+    color: #596a81;
+}
+
+.admission-section {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e6ebf2;
+}
+
+.admission-meta-grid,
+.admission-student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admission-meta-grid div,
+.admission-student-card,
+.admission-document-card {
+    padding: 13px;
+    background: #f8fafd;
+    border: 1px solid #e5ebf3;
+    border-radius: 9px;
+}
+
+.admission-meta-grid span,
+.admission-document-meta {
+    display: block;
+    margin-bottom: 4px;
+    color: #627188;
+    font-size: 0.86rem;
+}
+
+.admission-student-card h3,
+.admission-document-card h3 {
+    margin: 0 0 8px;
+}
+
+.admission-student-card p {
+    margin: 5px 0;
+}
+
+.admission-student-grid {
+    grid-template-columns: 1fr;
+}
+
+.admission-student-information {
+    margin-bottom: 12px;
+}
+
+.admission-student-documents-heading {
+    margin: 0 0 10px;
+    color: #36506e;
+}
+
+.admission-documents-empty {
+    margin: 0;
+    color: #627188;
+}
+
+.admission-documents {
+    display: grid;
+    gap: 12px;
+}
+
+.admission-section > .admission-documents {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.admission-student-card > .admission-documents {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.admission-document-card {
+    display: grid;
+    gap: 10px;
+}
+
+.admission-document-card a {
+    color: #15589a;
+    font-weight: 700;
+}
+
+.admission-document-review {
+    display: grid;
+    grid-template-columns: minmax(0, 220px);
+    gap: 10px;
+}
+
+.admission-document-review select,
+.admission-document-review textarea,
+.admission-review-note {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #cbd5e2;
+    border-radius: 7px;
+}
+
+.admission-document-review textarea {
+    min-height: 64px;
+    resize: vertical;
+}
+
+.admission-document-state {
+    width: fit-content;
+    padding: 4px 9px;
+    color: #36506e;
+    background: #e8eef6;
+    border-radius: 99px;
+    font-size: 0.82rem;
+}
+
+.admission-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.admission-review-actions button {
+    padding: 10px 14px;
+    color: #fff;
+    background: #1b5b98;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admission-review-actions button[data-action="declinar"] {
+    background: #9c2a2a;
+}
+
+.admission-review-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.admission-review-note {
+    min-height: 84px;
+    margin-top: 12px;
+    resize: vertical;
+}
+
+.admissions-empty {
+    padding: 36px 10px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .admissions-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .admissions-list {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .admissions-dashboard-main {
+        width: min(100% - 24px, 1440px);
+        padding-top: 24px;
+    }
+
+    .admissions-list-panel,
+    .admission-detail {
+        padding: 16px;
+    }
+
+    .admission-meta-grid,
+    .admission-student-grid,
+    .admission-document-review {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admission-technical-note,
+.admission-form-message,
+.status-correction-form {
+    margin: 18px 0;
+    padding: 16px;
+    background: #f1f6fc;
+    border: 1px solid #d5e2f1;
+    border-radius: 10px;
+    color: #233d5b;
+}
+
+.admission-form-message:empty {
+    display: none;
+}
+
+.admission-form-message.is-error {
+    color: #a32020;
+    background: #fff3f2;
+    border-color: #efc4c0;
+}
+
+.admission-form-message strong,
+.admission-form-message p,
+.admission-form-message a {
+    display: block;
+    margin: 6px 0;
+}
+
+.status-correction-form[hidden] {
+    display: none;
+}
+
+.document-upload[hidden],
+.form-group[hidden] {
+    display: none;
+}
+
+.status-correction-form > div {
+    display: grid;
+    gap: 12px;
+}
+
+.status-correction-form .form-group {
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+}
+
+.status-correction-form input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+.status-correction-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.status-declined {
+    color: #fff;
+    background: #9c2a2a;
+}

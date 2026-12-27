@@ -1,11 +1,54 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const state = { usuarios: [] };
+    const state = { usuarios: [], centros: [] };
     const modal = document.getElementById('userModal');
     const form = document.getElementById('usuarioForm');
     const mensaje = document.getElementById('adminMensaje');
     const formRol = document.getElementById('formRol');
     const formPuesto = document.getElementById('formPuesto');
     const puestoGroup = document.getElementById('puestoGroup');
+    const formCentro = document.getElementById('formCentro');
+    const centroGroup = document.getElementById('centroGroup');
+    const adminCentroInfo = document.getElementById('adminCentroInfo');
+    const puestosPorRol = {
+        registro_control_academico: [
+            ['encargado', 'Encargado'],
+            ['asistente', 'Asistente'],
+            ['digitador', 'Digitador']
+        ],
+        psicologia: [
+            ['secundario_1er_ciclo', 'Secundario 1er ciclo'],
+            ['secundario_2do_ciclo', 'Secundario 2do ciclo'],
+            ['nivel_primario', 'Nivel primario'],
+            ['nivel_inicial', 'Nivel inicial'],
+            ['nivel_tecnico_profesional', 'Nivel técnico profesional']
+        ]
+    };
+
+    const actualizarPuestos = (puestoSeleccionado = '') => {
+        const puestos = puestosPorRol[formRol.value] || [];
+        formPuesto.replaceChildren(new Option('Seleccione un puesto', ''));
+        puestos.forEach(([valor, etiqueta]) => {
+            formPuesto.add(new Option(etiqueta, valor));
+        });
+        formPuesto.value = puestoSeleccionado;
+        puestoGroup.hidden = puestos.length === 0;
+        formPuesto.required = puestos.length > 0;
+    };
+
+    const actualizarCentrosUsuario = (centroSeleccionado = '') => {
+        const esAdmin = formRol.value === 'admin';
+        formCentro.replaceChildren(new Option('Seleccione un centro', ''));
+        state.centros
+            .filter(centro => Boolean(centro.estado) || String(centro.id) === String(centroSeleccionado))
+            .forEach(centro => {
+                const etiqueta = `${centro.nombre} · ${centro.codigo}${centro.estado ? '' : ' (inactivo)'}`;
+                formCentro.add(new Option(etiqueta, centro.id));
+            });
+        formCentro.value = esAdmin ? '' : String(centroSeleccionado || '');
+        formCentro.required = !esAdmin;
+        centroGroup.hidden = esAdmin;
+        adminCentroInfo.hidden = !esAdmin;
+    };
 
     const api = async (url, options = {}) => {
         const response = await fetch(url, { credentials: 'include', ...options });
@@ -14,9 +57,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return data;
     };
 
-    const mostrarMensaje = (texto, error = false) => {
-        mensaje.textContent = texto;
-        mensaje.className = `admin-message ${error ? 'error' : 'success'}`;
+    const mostrarMensaje = (texto, error = false, destino = mensaje) => {
+        destino.textContent = texto;
+        destino.className = `admin-message ${error ? 'error' : 'success'}`;
     };
 
     const abrirModal = (usuario = null) => {
@@ -28,9 +71,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('formNombre').value = usuario?.nombre || '';
         document.getElementById('formCorreo').value = usuario?.correo || '';
         formRol.value = usuario?.rol || 'estudiante';
-        formPuesto.value = usuario?.puesto || '';
-        puestoGroup.hidden = formRol.value !== 'registro_control_academico';
-        formPuesto.required = !puestoGroup.hidden;
+        actualizarPuestos(usuario?.puesto || '');
+        actualizarCentrosUsuario(usuario?.centro_id || '');
         document.getElementById('formEstado').value = usuario?.estado ? '1' : '0';
         document.getElementById('formPassword').value = '';
         document.getElementById('passwordGroup').style.display = usuario ? 'none' : 'block';
@@ -41,14 +83,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const cargar = async () => {
         try {
-            const [dash, lista] = await Promise.all([
+            const [dash, lista, centros] = await Promise.all([
                 api('/api/admin/dashboard'),
-                api('/api/admin/usuarios')
+                api('/api/admin/usuarios'),
+                api('/api/admin/centros')
             ]);
             document.getElementById('totalUsuarios').textContent = dash.estadisticas.usuarios;
             document.getElementById('totalActivos').textContent = dash.estadisticas.activos;
             document.getElementById('totalAdmins').textContent = dash.estadisticas.administradores;
             state.usuarios = lista.usuarios;
+            state.centros = centros.centros;
+            actualizarCentrosUsuario(formCentro.value);
             render();
         } catch (error) {
             if (error.message === 'Debe iniciar sesión' || error.message.includes('permisos')) {
@@ -68,6 +113,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td>${escapeHtml(u.nombre)}</td>
                 <td>${escapeHtml(u.correo)}</td>
                 <td><span class="admin-badge">${escapeHtml(formatearRol(u.rol))}${u.puesto ? ` · ${escapeHtml(formatearPuesto(u.puesto))}` : ''}</span></td>
+                <td>${u.rol === 'admin' ? 'Todos los centros' : escapeHtml(u.centro_nombre || 'Sin centro asignado')}</td>
                 <td><span class="admin-status ${u.estado ? 'active' : 'inactive'}">${u.estado ? 'Activo' : 'Inactivo'}</span></td>
                 <td>${u.bloqueado_permanente ? 'Bloqueo permanente' : u.bloqueado_hasta && new Date(u.bloqueado_hasta) > new Date() ? 'Bloqueo temporal' : 'Sin bloqueo'}</td>
                 <td class="admin-actions">
@@ -81,13 +127,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('nuevoUsuario').onclick = () => abrirModal();
     formRol.addEventListener('change', () => {
-        puestoGroup.hidden = formRol.value !== 'registro_control_academico';
-        formPuesto.required = !puestoGroup.hidden;
-        if (puestoGroup.hidden) formPuesto.value = '';
+        actualizarPuestos();
+        actualizarCentrosUsuario(formCentro.value);
     });
     document.getElementById('cerrarModal').onclick = cerrarModal;
     document.getElementById('cancelarModal').onclick = cerrarModal;
-
     document.getElementById('usuariosBody').addEventListener('click', async (event) => {
         const editId = event.target.dataset.edit;
         const passId = event.target.dataset.pass;
@@ -101,7 +145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (error) { mostrarMensaje(error.message, true); }
         }
         if (passId) {
-            const password = prompt('Nueva contraseña (mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial):');
+            const password = prompt('Nueva contraseña (mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial; sin comillas, punto y coma, # ni secuencias SQL --, /* o */):');
             if (!password) return;
             try {
                 await api(`/api/admin/usuarios/${passId}/password`, {
@@ -122,6 +166,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             correo: document.getElementById('formCorreo').value.trim(),
             rol: formRol.value,
             puesto: formPuesto.value || null,
+            centro_id: formRol.value === 'admin' ? null : Number(formCentro.value),
             estado: document.getElementById('formEstado').value === '1'
         };
 
@@ -155,11 +200,20 @@ function escapeHtml(value) {
 }
 
 function formatearRol(rol) {
-    const nombres = { admin: 'Administrador', director: 'Director', empleado: 'Empleado', tutores: 'Tutor', estudiante: 'Estudiante', docente: 'Docente', coordinador_docente: 'Coordinador docente', registro_control_academico: 'Registro y Control Académico' };
+    const nombres = { admin: 'Administrador', director: 'Director', empleado: 'Empleado', tutores: 'Tutor', estudiante: 'Estudiante', docente: 'Docente', coordinador_docente: 'Coordinador docente', registro_control_academico: 'Registro y Control Académico', psicologia: 'Psicología', publicista: 'Publicista' };
     return nombres[rol] || rol;
 }
 
 function formatearPuesto(puesto) {
-    const nombres = { encargado: 'Encargado', asistente: 'Asistente', digitador: 'Digitador' };
+    const nombres = {
+        encargado: 'Encargado',
+        asistente: 'Asistente',
+        digitador: 'Digitador',
+        secundario_1er_ciclo: 'Secundario 1er ciclo',
+        secundario_2do_ciclo: 'Secundario 2do ciclo',
+        nivel_primario: 'Nivel primario',
+        nivel_inicial: 'Nivel inicial',
+        nivel_tecnico_profesional: 'Nivel técnico profesional'
+    };
     return nombres[puesto] || puesto;
 }

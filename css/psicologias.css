@@ -1,0 +1,93 @@
+.psychology-grid {
+    align-items: stretch;
+}
+
+.psychology-card {
+    overflow: hidden;
+    padding: 0;
+    border-top: 4px solid #ce1126;
+}
+
+.psychology-photo {
+    position: relative;
+    display: grid;
+    min-height: 190px;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #eaf0f6, #dce7f1);
+    color: #002d62;
+}
+
+.psychology-photo::before {
+    width: 54px;
+    height: 54px;
+    border: 5px solid rgba(0, 45, 98, 0.3);
+    border-radius: 50%;
+    content: "";
+}
+
+.psychology-photo::after {
+    position: absolute;
+    top: calc(50% + 24px);
+    width: 112px;
+    height: 58px;
+    border: 5px solid rgba(0, 45, 98, 0.3);
+    border-bottom: 0;
+    border-radius: 64px 64px 0 0;
+    content: "";
+}
+
+.psychology-photo span {
+    position: absolute;
+    bottom: 10px;
+    z-index: 1;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #344054;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.psychology-info {
+    padding: 22px;
+}
+
+.psychology-level {
+    display: block;
+    margin-bottom: 7px;
+    color: #ce1126;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.psychology-card h2 {
+    overflow-wrap: anywhere;
+}
+
+.psychology-contact-label {
+    display: block;
+    margin-top: 16px;
+    color: #5b6472;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.psychology-card .psychology-email {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .psychology-photo {
+        min-height: 170px;
+    }
+
+    .psychology-info {
+        padding: 20px;
+    }
+}

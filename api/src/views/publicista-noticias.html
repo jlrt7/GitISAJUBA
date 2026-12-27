@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestión de noticias institucionales del Instituto San Juan Bautista">
+    <title>Publicación de noticias | ISJB</title>
+    <link rel="shortcut icon" href="/assets/LOGO-ISJB.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/mainstyle.css">
+    <link rel="stylesheet" href="/css/publicista-noticias.css">
+</head>
+<body class="admin-page">
+    <main class="admin-container">
+        <section class="admin-heading">
+            <div>
+                <span class="contact-tag">PUBLICISTA</span>
+                <h1>Gestión de noticias</h1>
+                <p>Crea noticias y envíalas al director para autorización antes de su publicación.</p>
+            </div>
+            <div class="publicista-page-actions">
+                <a class="admin-secondary publicista-back-link" href="/dashboard/publicista">Volver al dashboard</a>
+                <button id="logoutPublicista" class="admin-secondary" type="button">Cerrar sesión</button>
+            </div>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel-header">
+                <div>
+                    <h2>Noticias</h2>
+                    <p>Las noticias solo se mostrarán en el sitio después de ser autorizadas por el director.</p>
+                </div>
+                <button id="nuevaNoticia" class="admin-primary" type="button">+ Nueva noticia</button>
+            </div>
+
+            <div id="noticiasMensaje" class="admin-message" role="status" aria-live="polite"></div>
+            <div class="admin-table-wrap">
+                <table class="admin-table admin-news-table">
+                    <thead>
+                        <tr>
+                            <th>Título</th><th>Categoría</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noticiasBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="noticiaModal" class="admin-modal" hidden>
+        <div class="admin-modal-box admin-news-modal">
+            <button class="admin-modal-close" id="cerrarNoticiaModal" type="button" aria-label="Cerrar">×</button>
+            <h2 id="noticiaModalTitulo">Nueva noticia</h2>
+            <form id="noticiaForm" class="admin-form">
+                <input type="hidden" id="noticiaId">
+                <label>Título
+                    <input id="noticiaTitulo" maxlength="180" required>
+                </label>
+                <label>Categoría
+                    <input id="noticiaCategoria" maxlength="80" placeholder="Ej.: Actividades" required>
+                </label>
+                <label>Fecha de publicación
+                    <input id="noticiaFecha" type="date" required>
+                </label>
+                <label>Resumen
+                    <textarea id="noticiaResumen" maxlength="500" rows="3" required></textarea>
+                </label>
+                <label>Contenido
+                    <textarea id="noticiaContenido" maxlength="15000" rows="8" required></textarea>
+                </label>
+                <label>¿Cuántas fotos va a cargar?
+                    <select id="noticiaCantidadImagenes">
+                        <option value="0">No subir fotos nuevas</option>
+                        <option value="1">1 foto</option>
+                        <option value="2">2 fotos</option>
+                        <option value="3">3 fotos</option>
+                        <option value="4">4 fotos</option>
+                        <option value="5">5 fotos</option>
+                    </select>
+                </label>
+                <label>Seleccionar fotos desde este dispositivo
+                    <input id="noticiaArchivo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple disabled>
+                    <small>Selecciona la cantidad indicada. Cada foto se guardará en assets/noticias; máximo 5 MB por imagen, formatos JPEG, PNG o WebP. Al editar, si no seleccionas nuevas, se mantienen las fotos actuales.</small>
+                </label>
+                <label>O pegar enlace de imagen
+                    <input id="noticiaImagen" maxlength="500" placeholder="/assets/noticias/foto.jpg o https://...">
+                    <small>Usa una ruta dentro de /assets/ o una URL HTTPS directa. Los enlaces admiten una sola imagen y reemplazan las fotos actuales.</small>
+                </label>
+                <div id="noticiaImagenesPreview" class="admin-news-image-previews" aria-label="Vista previa de las imágenes" hidden></div>
+                <label class="admin-checkbox-label">
+                    <input id="noticiaPublicado" type="checkbox">
+                    Solicitar autorización para publicar en la fecha indicada
+                </label>
+                <div class="admin-form-actions">
+                    <button type="button" class="admin-secondary" id="cancelarNoticiaModal">Cancelar</button>
+                    <button type="submit" class="admin-primary">Guardar noticia</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/publicista-noticias.js"></script>
+</body>
+</html>

@@ -95,10 +95,13 @@ export async function login(req, res) {
         const result = await pool.request()
             .input('usuario', usuario.trim())
             .query(`
-                SELECT id, usuario, nombre, correo, password_hash, rol, puesto, estado,
-                       intentos_fallidos, bloqueado_hasta, bloqueado_permanente
-                FROM usuarios
-                WHERE usuario = @usuario
+                SELECT u.id, u.usuario, u.nombre, u.correo, u.password_hash,
+                       u.rol, u.puesto, u.estado, u.Fk_Centro AS centro_id,
+                       c.Nombre AS centro_nombre, u.intentos_fallidos,
+                       u.bloqueado_hasta, u.bloqueado_permanente
+                FROM dbo.usuarios u
+                LEFT JOIN dbo.Centros_Educativos c ON c.Id = u.Fk_Centro
+                WHERE u.usuario = @usuario
             `);
 
         if (!result.recordset.length) {
@@ -158,7 +161,9 @@ export async function login(req, res) {
             nombre: user.nombre,
             correo: user.correo,
             rol: user.rol,
-            puesto: user.puesto
+            puesto: user.puesto,
+            centro_id: user.centro_id,
+            centro_nombre: user.centro_nombre
         };
         req.session.rolAutenticado = user.rol;
         req.session.huellaCredencial = crearHuellaCredencial(user.password_hash);

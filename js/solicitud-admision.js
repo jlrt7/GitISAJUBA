@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const admissionForm = document.getElementById("admissionForm");
+    const admissionFormMessage = document.getElementById("admissionFormMessage");
     const studentCount = document.getElementById("studentCount");
     const studentsContainer = document.getElementById("studentsContainer");
     const studentDocumentsContainer =
@@ -9,6 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const commonNationality =
         document.getElementById("commonNationality");
+    const commonNationalityContainer =
+        document.getElementById("commonNationalityContainer");
 
     const nationalityQuestion =
         document.querySelectorAll(
@@ -36,6 +39,34 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     const maxFileSize = 5 * 1024 * 1024; // 5 MB
+    const gradeLabels = {
+        PK: "Prekínder",
+        KD: "Kinder",
+        PP: "Preprimario",
+        "1P": "1ro de Primaria",
+        "2P": "2do de Primaria",
+        "3P": "3ro de Primaria",
+        "4P": "4to de Primaria",
+        "5P": "5to de Primaria",
+        "6P": "6to de Primaria",
+        "1S": "1ro de Secundaria",
+        "2S": "2do de Secundaria",
+        "3S": "3ro de Secundaria",
+        "4S": "4to de Secundaria",
+        "5S": "5to de Secundaria",
+        "6S": "6to de Secundaria",
+        "4T": "4to Técnico Profesional",
+        "5T": "5to Técnico Profesional",
+        "6T": "6to Técnico Profesional"
+    };
+    const gradeOptions = Object.entries(gradeLabels)
+        .map(([value, label]) => `<option value="${value}">${label}</option>`)
+        .join("");
+    const technicalModalities = `
+        <option value="">Seleccione la modalidad</option>
+        <option value="multimedia_comunicacion_visual">Multimedia y Comunicación Visual</option>
+        <option value="produccion_audiovisual_escenografia">Producción Audiovisual y Escenografía</option>
+    `;
 
 
     /* ==========================================================
@@ -469,7 +500,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label for="apellidos-${number}">
@@ -502,62 +532,52 @@ document.addEventListener("DOMContentLoaded", () => {
                             Seleccione
                         </option>
 
-                        <option value="Inicial">
-                            Nivel Inicial
-                        </option>
-
-                        <option value="1ro Primaria">
-                            1ro de Primaria
-                        </option>
-
-                        <option value="2do Primaria">
-                            2do de Primaria
-                        </option>
-
-                        <option value="3ro Primaria">
-                            3ro de Primaria
-                        </option>
-
-                        <option value="4to Primaria">
-                            4to de Primaria
-                        </option>
-
-                        <option value="5to Primaria">
-                            5to de Primaria
-                        </option>
-
-                        <option value="6to Primaria">
-                            6to de Primaria
-                        </option>
-
-                        <option value="1ro Secundaria">
-                            1ro de Secundaria
-                        </option>
-
-                        <option value="2do Secundaria">
-                            2do de Secundaria
-                        </option>
-
-                        <option value="3ro Secundaria">
-                            3ro de Secundaria
-                        </option>
-
-                        <option value="4to Secundaria">
-                            4to de Secundaria
-                        </option>
-
-                        <option value="5to Secundaria">
-                            5to de Secundaria
-                        </option>
-
-                        <option value="6to Secundaria">
-                            6to de Secundaria
-                        </option>
+                        ${gradeOptions}
 
                     </select>
 
                 </div>
 
+                <div class="form-group form-full">
+                    <label>
+                        ¿El estudiante ha estudiado antes en el centro?
+                        <span>*</span>
+                    </label>
+                    <div class="yes-no-options">
+                        <label class="radio-option">
+                            <input type="radio" name="estudiantes[${number}][estudio_previo]" value="si" required>
+                            <span>Sí</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="estudiantes[${number}][estudio_previo]" value="no" required>
+                            <span>No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="student${number}PreviousStudyFields" class="form-group form-full" hidden>
+                    <label for="student${number}PreviousGrade">Grado cursado en el centro</label>
+                    <select id="student${number}PreviousGrade" name="estudiantes[${number}][grado_previo]">
+                        <option value="">Seleccione el grado</option>
+                        ${gradeOptions}
+                    </select>
+                    <label for="student${number}PreviousYear">Año en que estudió</label>
+                    <input type="number" id="student${number}PreviousYear" name="estudiantes[${number}][anio_previo]" min="1950" max="${new Date().getFullYear()}" step="1">
+                </div>
+
+                <div id="student${number}TechnicalFields" class="form-group form-full" hidden>
+                    <label for="student${number}TechnicalModality">Modalidad/título técnico profesional solicitado</label>
+                    <select id="student${number}TechnicalModality" name="estudiantes[${number}][modalidad_tecnica]">
+                        ${technicalModalities}
+                    </select>
+                    <div id="student${number}PreviousTechnicalField" hidden>
+                        <label for="student${number}PreviousModality">Título profesional de procedencia</label>
+                        <select id="student${number}PreviousModality" name="estudiantes[${number}][modalidad_previa]">
+                            ${technicalModalities}
+                        </select>
+                        <small>Para 5to o 6to Técnico debe coincidir con el título solicitado.</small>
+                    </div>
+                </div>
 
                 <div class="form-group">
 
@@ -598,6 +618,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         studentsContainer.appendChild(card);
+
+        const gradeSelect = card.querySelector(`#grado-${number}`);
+        const technicalFields = card.querySelector(`#student${number}TechnicalFields`);
+        const modalitySelect = card.querySelector(`#student${number}TechnicalModality`);
+        const previousTechnicalField = card.querySelector(`#student${number}PreviousTechnicalField`);
+        const previousModalitySelect = card.querySelector(`#student${number}PreviousModality`);
+        const previousStudyFields = card.querySelector(`#student${number}PreviousStudyFields`);
+        const previousGradeSelect = card.querySelector(`#student${number}PreviousGrade`);
+        const previousYearInput = card.querySelector(`#student${number}PreviousYear`);
+
+        gradeSelect.addEventListener("change", () => {
+            const isTechnical = gradeSelect.value.endsWith("T");
+            const requiresPriorTitle = ["5T", "6T"].includes(gradeSelect.value);
+            technicalFields.hidden = !isTechnical;
+            modalitySelect.required = isTechnical;
+            previousTechnicalField.hidden = !requiresPriorTitle;
+            previousModalitySelect.required = requiresPriorTitle;
+            if (!isTechnical) {
+                modalitySelect.value = "";
+                previousModalitySelect.value = "";
+            } else if (!requiresPriorTitle) {
+                previousModalitySelect.value = "";
+            }
+        });
+
+        card.querySelectorAll(`input[name="estudiantes[${number}][estudio_previo]"]`)
+            .forEach((radio) => {
+                radio.addEventListener("change", () => {
+                    const studiedHere = radio.value === "si" && radio.checked;
+                    previousStudyFields.hidden = !studiedHere;
+                    previousGradeSelect.required = studiedHere;
+                    previousYearInput.required = studiedHere;
+                    if (!studiedHere) {
+                        previousGradeSelect.value = "";
+                        previousYearInput.value = "";
+                    }
+                });
+            });
     }
 
 
@@ -748,11 +806,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
+                <div id="technical-proof-${number}" class="document-upload" hidden>
+                    <label>Constancia del título técnico profesional de procedencia</label>
+                    <p>Obligatoria para solicitudes de 5to o 6to Técnico. Debe demostrar que procede del mismo título profesional.</p>
+                    <label class="upload-button">
+                        📎 Seleccionar archivo
+                        <input
+                            type="file"
+                            name="estudiantes[${number}][titulo_tecnico_previo]"
+                            accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        >
+                    </label>
+                </div>
+
             </div>
         `;
 
 
         studentDocumentsContainer.appendChild(card);
+
+        const gradeSelect = studentsContainer.querySelector(`#grado-${number}`);
+        const proofContainer = card.querySelector(`#technical-proof-${number}`);
+        const proofInput = proofContainer.querySelector('input[type="file"]');
+        const updateTechnicalProof = () => {
+            const required = ["5T", "6T"].includes(gradeSelect.value);
+            proofContainer.hidden = !required;
+            proofInput.required = required;
+            if (!required) proofInput.value = "";
+        };
+        gradeSelect.addEventListener("change", updateTechnicalProof);
     }
 
 
@@ -763,20 +845,10 @@ document.addEventListener("DOMContentLoaded", () => {
     nationalityQuestion.forEach(radio => {
 
         radio.addEventListener("change", () => {
-
-            if (radio.value === "si") {
-
-                commonNationality
-                    ?.closest(".form-group")
-                    ?.classList.remove("hidden");
-
-            } else {
-
-                commonNationality
-                    ?.closest(".form-group")
-                    ?.classList.add("hidden");
-            }
-
+            const sharedNationality = radio.value === "si" && radio.checked;
+            commonNationalityContainer.hidden = !sharedNationality;
+            commonNationality.required = sharedNationality;
+            if (!sharedNationality) commonNationality.value = "";
 
             generateStudents();
         });
@@ -801,6 +873,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activateFileInputs();
 
+    function collectStudents() {
+        return Array.from(studentsContainer.querySelectorAll(".student-card")).map((card, index) => {
+            const number = index + 1;
+            const field = (name) => card.querySelector(`[name="estudiantes[${number}][${name}]"]`)?.value || "";
+            const studyResponse = card.querySelector(
+                `input[name="estudiantes[${number}][estudio_previo]"]:checked`
+            )?.value || "";
+
+            return {
+                nombre: field("nombre"),
+                apellidos: field("apellidos"),
+                grado: field("grado"),
+                colegio: field("colegio"),
+                fecha_nacimiento: field("fecha_nacimiento"),
+                nacionalidad: field("nacionalidad"),
+                estudio_previo: studyResponse,
+                grado_previo: field("grado_previo"),
+                anio_previo: field("anio_previo"),
+                modalidad_tecnica: field("modalidad_tecnica"),
+                modalidad_previa: field("modalidad_previa")
+            };
+        });
+    }
+
 
     /* ==========================================================
        ENVÍO DEL FORMULARIO
@@ -808,73 +904,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
     admissionForm?.addEventListener(
         "submit",
-        function (event) {
-
+        async function (event) {
             event.preventDefault();
 
-
             if (!admissionForm.checkValidity()) {
-
                 admissionForm.reportValidity();
-
                 return;
             }
-
 
             const files =
                 admissionForm.querySelectorAll(
                     'input[type="file"]'
                 );
 
-
             let valid = true;
-
-
             files.forEach(input => {
-
                 const file =
                     input.files[0];
-
                 if (!file) {
                     return;
                 }
 
-
                 const validation =
                     validateFile(file);
-
-
                 if (!validation.valid) {
-
                     alert(
                         `${input.name}\n\n${validation.message}`
                     );
-
                     valid = false;
                 }
             });
-
 
             if (!valid) {
                 return;
             }
 
+            const submitButton = admissionForm.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+            const formData = new FormData(admissionForm);
+            Array.from(formData.entries()).forEach(([name, value]) => {
+                if (value instanceof File && !value.name && value.size === 0) {
+                    formData.delete(name);
+                }
+            });
+            formData.set("estudiantes_json", JSON.stringify(collectStudents()));
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando solicitud...";
+            admissionFormMessage.textContent = "";
+            admissionFormMessage.classList.remove("is-error");
 
-            alert(
-                "La solicitud ha sido validada correctamente.\n\n" +
-                "El siguiente paso será enviarla al sistema."
-            );
+            try {
+                const response = await fetch("/api/admisiones", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin"
+                });
+                const result = await response.json();
+                if (!response.ok || !result.ok) {
+                    throw new Error(result.mensaje || "No se pudo enviar la solicitud.");
+                }
 
+                const statusLink = document.createElement("a");
+                statusLink.href = `/paginas/estado-admision.html?codigo=${encodeURIComponent(result.codigo)}`;
+                statusLink.textContent = "Consultar el estado de la solicitud";
 
-            /*
-             * AQUÍ CONECTAREMOS POSTERIORMENTE
-             * EL FORMULARIO CON EL BACKEND:
-             *
-             * fetch("/api/admisiones", {
-             *     method: "POST",
-             *     body: new FormData(admissionForm)
-             * });
-             */
+                const code = document.createElement("strong");
+                code.textContent = `Folio de admisión: ${result.codigo}`;
+                const message = document.createElement("p");
+                message.textContent = result.mensaje;
+                admissionFormMessage.replaceChildren(code, message, statusLink);
+
+                const unconfigured = (result.notificaciones || [])
+                    .filter((channel) => channel.estado !== "enviado")
+                    .map((channel) => ({
+                        channel: channel.canal === "whatsapp" ? "WhatsApp" : "correo",
+                        status: channel.estado
+                    }));
+                if (unconfigured.length) {
+                    const warning = document.createElement("p");
+                    warning.textContent = `El proceso ya está disponible en la página de estado. ${unconfigured.map(({ channel, status }) => status === "no_configurado"
+                        ? `Falta configurar ${channel}.`
+                        : `No se pudo enviar la notificación por ${channel}; el equipo debe revisar la configuración.`).join(" ")}`;
+                    admissionFormMessage.append(warning);
+                }
+                submitButton.textContent = "Solicitud enviada";
+            } catch (error) {
+                admissionFormMessage.textContent = error.message || "No fue posible enviar la solicitud. Inténtalo nuevamente.";
+                admissionFormMessage.classList.add("is-error");
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
         }
     );
 
@@ -889,19 +1008,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     if (initialRadio) {
-
-        if (initialRadio.value === "si") {
-
-            commonNationality
-                ?.closest(".form-group")
-                ?.classList.remove("hidden");
-
-        } else {
-
-            commonNationality
-                ?.closest(".form-group")
-                ?.classList.add("hidden");
-        }
+        const sharedNationality = initialRadio.value === "si";
+        commonNationalityContainer.hidden = !sharedNationality;
+        commonNationality.required = sharedNationality;
+        if (!sharedNationality) commonNationality.value = "";
     }
 
 });

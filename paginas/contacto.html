@@ -2,6 +2,10 @@
 <html lang="es">
 
 <head>
+<script>document.documentElement.classList.add('page-skeleton-loading');</script>
+<link rel="stylesheet" href="/css/page-skeleton.css">
+<script src="/js/page-skeleton.js" defer></script>
+
 
     <meta charset="UTF-8">
 
@@ -224,10 +228,20 @@
             <div
                 id="mensajeExito"
                 class="success-message"
+                role="status"
+                aria-live="polite"
                 style="display: none;">
 
-                ✓ Tu mensaje ha sido enviado
-                correctamente.
+                Tu mensaje ha sido enviado correctamente.
+
+            </div>
+
+            <div
+                id="mensajeError"
+                class="error-message"
+                role="alert"
+                aria-live="assertive"
+                style="display: none;">
 
             </div>
 
@@ -235,6 +249,8 @@
             <form
                 id="contactForm"
                 class="contact-form">
+
+                
 
 
                 <div class="form-group">
